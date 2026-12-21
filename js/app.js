@@ -172,7 +172,7 @@ const timer = new FocusTimer({
     el.timerDisplay.disabled = isActive;
 
     el.startBtn.classList.toggle('is-hidden', isRunning);
-    el.startBtn.textContent = isPaused ? '▶ Продолжить' : '▶ Старт';
+    el.startBtn.textContent = isPaused ? '▶ Продовжити' : '▶ Старт';
     el.pauseBtn.classList.toggle('is-hidden', !isRunning);
     el.resetBtn.classList.toggle('is-hidden', !isActive);
     el.miniToggleBtn.textContent = isRunning ? '⏸' : '▶';
@@ -202,18 +202,18 @@ const timer = new FocusTimer({
     const scene = getActiveScene();
     const msg =
       scene.id === 'candle'
-        ? 'Свеча догорела — отличная сессия!'
+        ? 'Свічка догоріла — чудова сесія!'
         : scene.id === 'ice'
-          ? 'Лёд растаял — отличная сессия!'
-          : 'Сессия завершена!';
+          ? 'Лід розтанув — чудова сесія!'
+          : 'Сесію завершено!';
     showToast('Готово!', msg);
   },
 
   onDistracted: (awaySec) => {
     const mins = Math.floor(awaySec / 60);
     const secs = awaySec % 60;
-    const text = mins > 0 ? (secs > 0 ? `${mins} мин ${secs} сек` : `${mins} мин`) : `${awaySec} сек`;
-    showToast('С возвращением!', `Ты отвлёкся на ${text} — возвращаемся к урокам.`);
+    const text = mins > 0 ? (secs > 0 ? `${mins} хв ${secs} сек` : `${mins} хв`) : `${awaySec} сек`;
+    showToast('З поверненням!', `Ти відволікся на ${text} — повертаємось до уроків.`);
   },
 });
 
@@ -228,7 +228,7 @@ function updateVisibility() {
   el.miniTimer.classList.toggle('is-hidden', !isTvActive);
 
   el.tvBtn.classList.toggle('is-active', state.tvMode);
-  el.tvLabel.textContent = state.tvMode ? 'Обычный вид' : 'ТВ-вид';
+  el.tvLabel.textContent = state.tvMode ? 'Звичайний вигляд' : 'ТВ-режим';
   el.autoTvBtn.classList.toggle('is-accent', state.autoTv);
 
   videoBackdrop.setScrimMode(isTvActive, state.mode === 'challenge');
@@ -296,8 +296,8 @@ function renderScenes() {
       <img src="${scene.artwork}" alt="${scene.name}" loading="lazy" />
       <div class="scene-card-overlay"></div>
       <div class="scene-card-actions">
-        <button class="card-mini-btn fav-btn${isFav ? ' is-fav' : ''}" type="button" title="${isFav ? 'Убрать из избранного' : 'В избранное'}">★</button>
-        ${scene.isCustom ? '<button class="card-mini-btn del-btn" type="button" title="Удалить видео">✕</button>' : ''}
+        <button class="card-mini-btn fav-btn${isFav ? ' is-fav' : ''}" type="button" title="${isFav ? 'Прибрати з обраного' : 'В обране'}">★</button>
+        ${scene.isCustom ? '<button class="card-mini-btn del-btn" type="button" title="Видалити відео">✕</button>' : ''}
       </div>
       <span class="scene-card-name"></span>
     `;
@@ -359,7 +359,7 @@ function deleteCustomScene(sceneId) {
   } else {
     renderScenes();
   }
-  showToast('Удалено', 'Видео убрано из списка.');
+  showToast('Видалено', 'Відео прибрано зі списку.');
 }
 
 function selectScene(sceneId) {
@@ -434,7 +434,7 @@ function syncMixerUI() {
   el.toggleYtMuteBtn.textContent = state.videoMuted ? '🔇' : '🔊';
   el.toggleYtMuteBtn.classList.toggle('is-sound-on', !state.videoMuted);
   el.toggleVideoBtn.classList.toggle('is-active', state.useYoutube);
-  el.toggleVideoLabel.textContent = state.useYoutube ? 'Видео' : 'Арт';
+  el.toggleVideoLabel.textContent = state.useYoutube ? 'Відео' : 'Арт';
 }
 
 function syncAudioUI() {
@@ -579,14 +579,14 @@ el.linkForm.addEventListener('submit', (e) => {
   e.preventDefault();
   const ytId = extractYouTubeId(el.urlInput.value);
   if (!ytId) {
-    el.urlError.textContent = 'Вставьте корректную ссылку YouTube или 11-символьный ID';
+    el.urlError.textContent = 'Вставте коректне посилання YouTube або 11-символьний ID';
     el.urlError.classList.remove('is-hidden');
     return;
   }
   el.urlError.classList.add('is-hidden');
 
   const customName =
-    el.nameInput.value.trim() || `Моё видео #${state.customScenes.length + 1}`;
+    el.nameInput.value.trim() || `Моє відео #${state.customScenes.length + 1}`;
 
   const newScene = {
     id: `custom_${ytId}_${Date.now()}`,
@@ -608,7 +608,7 @@ el.linkForm.addEventListener('submit', (e) => {
   el.linkPopover.classList.add('is-hidden');
 
   selectScene(newScene.id);
-  showToast('Сохранено!', `«${customName}» добавлено в список сцен.`);
+  showToast('Збережено!', `«${customName}» додано до списку сцен.`);
 });
 
 // 5. Виниловый плеер и ползунки микшера

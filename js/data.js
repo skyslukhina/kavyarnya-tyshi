@@ -1,15 +1,15 @@
 /* ==========================================================================
-   data.js — База всех сцен, локальных треков и вспомогательные функции.
-   Чтобы добавить новую постоянную сцену в GitHub — просто допишите объект
-   в массив BUILTIN_SCENES ниже.
+   data.js — База всіх сцен, локальних треків та допоміжні функції.
+   Щоб додати нову постійну сцену в GitHub — просто допишіть об'єкт
+   у масив BUILTIN_SCENES нижче.
    ========================================================================== */
 
 const BUILTIN_SCENES = [
-  // --- Режим «Атмосфера» (YouTube-фоны + арт-подложка) ---
+  // --- Режим «Атмосфера» (YouTube-фони + арт-підкладка) ---
   {
     id: 'fireplace',
     mode: 'atmosphere',
-    name: 'Камин',
+    name: 'Камін',
     artwork: 'assets/images/fireplace.jpg',
     youtubeId: '3sL0omwElxw',
     startSeconds: 0,
@@ -18,7 +18,7 @@ const BUILTIN_SCENES = [
   {
     id: 'library',
     mode: 'atmosphere',
-    name: 'Библиотека',
+    name: 'Бібліотека',
     artwork: 'assets/images/library.jpg',
     youtubeId: 'CHFif_y2TyM',
     startSeconds: 0,
@@ -27,7 +27,7 @@ const BUILTIN_SCENES = [
   {
     id: 'rain',
     mode: 'atmosphere',
-    name: 'Дождь',
+    name: 'Дощ',
     artwork: 'assets/images/rain.jpg',
     youtubeId: 'sTGeUZzXSjM',
     startSeconds: 0,
@@ -36,7 +36,7 @@ const BUILTIN_SCENES = [
   {
     id: 'tokyo',
     mode: 'atmosphere',
-    name: 'Токио',
+    name: 'Токіо',
     artwork: 'assets/images/tokyo.jpg',
     youtubeId: 'zzu5bPR2aWE',
     startSeconds: 0,
@@ -45,16 +45,16 @@ const BUILTIN_SCENES = [
   {
     id: 'train',
     mode: 'atmosphere',
-    name: 'Поезд',
+    name: 'Потяг',
     artwork: 'assets/images/train.jpg',
     youtubeId: 'j5BFnX3n7kw',
-    startSeconds: 135, // Сразу начинаем с туманных Карпат и виадуков
+    startSeconds: 135, // Одразу починаємо з туманних Карпат і віадуків
     mix: { music: 0.48, rain: 0.12, fire: 0.0, vinyl: 0.2 },
   },
   {
     id: 'cafe',
     mode: 'atmosphere',
-    name: 'Кофейня',
+    name: "Кав'ярня",
     artwork: 'assets/images/cafe.jpg',
     youtubeId: 'MYPVQccHhAQ',
     startSeconds: 0,
@@ -72,7 +72,7 @@ const BUILTIN_SCENES = [
   {
     id: 'snow',
     mode: 'atmosphere',
-    name: 'Снег',
+    name: 'Сніг',
     artwork: 'assets/images/snow.jpg',
     youtubeId: 'FslCeCp1GqM',
     startSeconds: 0,
@@ -88,11 +88,11 @@ const BUILTIN_SCENES = [
     mix: { music: 0.52, rain: 0.0, fire: 0.0, vinyl: 0.15 },
   },
 
-  // --- Режим «Свеча и Лёд» (локальные MP4-таймлапсы, привязанные к таймеру) ---
+  // --- Режим «Свічка і Лід» (локальні MP4-таймлапси, прив'язані до таймера) ---
   {
     id: 'candle',
     mode: 'challenge',
-    name: 'Свеча',
+    name: 'Свічка',
     icon: '🕯️',
     artwork: 'assets/images/candle.jpg',
     localVideo: 'assets/videos/candle_timelapse.mp4',
@@ -101,7 +101,7 @@ const BUILTIN_SCENES = [
   {
     id: 'ice',
     mode: 'challenge',
-    name: 'Лёд',
+    name: 'Лід',
     icon: '🧊',
     artwork: 'assets/images/ice.jpg',
     localVideo: 'assets/videos/ice_timelapse.mp4',
@@ -109,7 +109,7 @@ const BUILTIN_SCENES = [
   },
 ];
 
-// Локальные MP3-треки (работают даже без интернета)
+// Локальні MP3-треки (працюють навіть без інтернету)
 const LOFI_TRACKS = [
   { id: 'lofi_1am', title: '1 A.M Study', artist: 'Lofi Girl', src: 'assets/audio/lofi_1am.mp3' },
   { id: 'minecraft_rain', title: 'Minecraft & Rain', artist: 'C418 Ambience', src: 'assets/audio/minecraft_rain.mp3' },
@@ -118,8 +118,8 @@ const LOFI_TRACKS = [
 ];
 
 /**
- * Достаёт 11-символьный ID видео из любой ссылки YouTube
- * (watch?v=, youtu.be/, embed/, shorts/, live/ или просто ID).
+ * Дістає 11-символьний ID відео з будь-якого посилання YouTube
+ * (watch?v=, youtu.be/, embed/, shorts/, live/ або просто ID).
  */
 function extractYouTubeId(input) {
   const text = (input || '').trim();
@@ -152,7 +152,7 @@ function extractYouTubeId(input) {
 }
 
 /**
- * Форматирует секунды в красивый вид MM:SS или H:MM:SS.
+ * Форматує секунди у зручний вигляд MM:SS або H:MM:SS.
  */
 function formatTime(totalSeconds) {
   const safe = Math.max(0, Math.ceil(totalSeconds));

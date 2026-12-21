@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Кофейня Тишины — Таймер для учёбы</title>
+  <title>Кав'ярня Тиші — Таймер для навчання</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- ================= ФОН: АРТ / ЛОКАЛЬНЫЙ ТАЙМЛАПС / YOUTUBE ================= -->
+  <!-- ================= ФОН: АРТ / ЛОКАЛЬНИЙ ТАЙМЛАПС / YOUTUBE ================= -->
   <div class="backdrop" aria-hidden="true">
     <img id="backdrop-art" class="backdrop-art" src="assets/images/fireplace.jpg" alt="" />
     <video id="backdrop-video" class="backdrop-video is-hidden" muted playsinline preload="auto"></video>
@@ -20,17 +20,17 @@
     <div id="backdrop-scrim" class="backdrop-scrim"></div>
   </div>
 
-  <!-- Кнопка ручного запуска видео, если мобильный браузер заблокировал автоплей -->
+  <!-- Кнопка ручного запуску відео, якщо мобільний браузер заблокував автоплей -->
   <button id="tap-to-play-btn" class="tap-to-play glass-subtle is-hidden" type="button">
-    ▶ Запустить видео
+    ▶ Запустити відео
   </button>
 
-  <!-- Всплывающие уведомления -->
+  <!-- Спливаючі сповіщення -->
   <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
 
-  <!-- ================= ОСНОВНОЙ ИНТЕРФЕЙС ================= -->
+  <!-- ================= ОСНОВНИЙ ІНТЕРФЕЙС ================= -->
   <div id="app" class="app">
-    <!-- Шапка: логотип и единственная кнопка ТВ-вида -->
+    <!-- Шапка: логотип та єдина кнопка ТВ-режиму -->
     <header id="top-header" class="header">
       <div class="brand">
         <svg class="brand-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -41,98 +41,98 @@
           <path d="M12.5 22.5H34.5V30.5C34.5 34.8 30.8 37.8 23.5 37.8C16.2 37.8 12.5 34.8 12.5 30.5V22.5Z" fill="#EAD6C0" />
           <ellipse cx="23.5" cy="22.5" rx="11" ry="3.2" fill="#8EB386" />
         </svg>
-        <span class="brand-name">Кофейня Тишины</span>
+        <span class="brand-name">Кав'ярня Тиші</span>
       </div>
 
-      <button id="tv-mode-btn" class="btn-tv glass-subtle" type="button" title="ТВ-вид и полный экран (клавиша H)">
+      <button id="tv-mode-btn" class="btn-tv glass-subtle" type="button" title="ТВ-режим та повний екран (клавіша H)">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <rect x="2" y="7" width="20" height="15" rx="2" />
           <polyline points="17 2 12 7 7 2" />
         </svg>
-        <span id="tv-mode-label">ТВ-вид</span>
+        <span id="tv-mode-label">ТВ-режим</span>
       </button>
     </header>
 
-    <!-- Центр: карточка таймера -->
+    <!-- Центр: картка таймера -->
     <main class="stage">
-      <section id="timer-card" class="timer-card glass" aria-label="Таймер фокусировки">
+      <section id="timer-card" class="timer-card glass" aria-label="Таймер фокусування">
         <div class="card-top">
-          <div class="mode-tabs" role="tablist" aria-label="Режим работы">
+          <div class="mode-tabs" role="tablist" aria-label="Режим роботи">
             <button id="tab-atmosphere" class="mode-tab is-active" type="button" role="tab">Атмосфера</button>
-            <button id="tab-challenge" class="mode-tab" type="button" role="tab">Свеча и Лёд</button>
+            <button id="tab-challenge" class="mode-tab" type="button" role="tab">Свічка і Лід</button>
           </div>
 
-          <button id="auto-tv-btn" class="icon-btn is-accent" type="button" title="Авто ТВ-вид через 4 сек бездействия">
+          <button id="auto-tv-btn" class="icon-btn is-accent" type="button" title="Авто ТВ-режим через 4 сек бездіяльності">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" />
             </svg>
           </button>
         </div>
 
-        <!-- Индикатор для режима «Свеча и Лёд» -->
+        <!-- Індикатор для режиму «Свічка і Лід» -->
         <div id="challenge-badge" class="challenge-badge is-hidden">
           <span id="challenge-icon">🕯️</span>
-          <span id="challenge-name">Свеча</span>
+          <span id="challenge-name">Свічка</span>
           <span class="dot">·</span>
           <span id="challenge-pct" class="pct">100%</span>
         </div>
 
-        <!-- Цифры таймера + удобные кнопки - и + -->
+        <!-- Цифри таймера + зручні кнопки - і + -->
         <div class="timer-row">
-          <button id="step-minus-btn" class="step-btn" type="button" aria-label="Уменьшить время">−</button>
+          <button id="step-minus-btn" class="step-btn" type="button" aria-label="Зменшити час">−</button>
 
-          <button id="timer-display" class="timer-display" type="button" title="Нажмите, чтобы ввести минуты">
+          <button id="timer-display" class="timer-display" type="button" title="Натисніть, щоб ввести хвилини">
             25:00
           </button>
 
           <form id="timer-edit-form" class="timer-edit-form is-hidden">
-            <input id="timer-edit-input" type="number" min="1" max="180" value="25" aria-label="Минуты" />
-            <span>мин</span>
+            <input id="timer-edit-input" type="number" min="1" max="180" value="25" aria-label="Хвилини" />
+            <span>хв</span>
           </form>
 
-          <button id="step-plus-btn" class="step-btn" type="button" aria-label="Увеличить время">+</button>
+          <button id="step-plus-btn" class="step-btn" type="button" aria-label="Збільшити час">+</button>
         </div>
 
-        <!-- Слайдер выбора времени (скрывается, когда таймер запущен) -->
+        <!-- Слайдер вибору часу (ховається, коли таймер запущено) -->
         <div id="duration-slider-wrap" class="slider-wrap">
-          <input id="duration-slider" class="range-slider" type="range" min="1" max="120" step="1" value="25" aria-label="Длительность в минутах" />
+          <input id="duration-slider" class="range-slider" type="range" min="1" max="120" step="1" value="25" aria-label="Тривалість у хвилинах" />
         </div>
 
-        <!-- Полоса прогресса (показывается, когда таймер идёт) -->
+        <!-- Смуга прогресу (показується, коли таймер іде) -->
         <div id="progress-bar-wrap" class="progress-wrap is-hidden">
           <div id="progress-bar-fill" class="progress-fill"></div>
         </div>
 
-        <!-- Отображение текущей задачи во время сессии -->
+        <!-- Відображення поточного завдання під час сесії -->
         <p id="active-note" class="active-note is-hidden"></p>
 
-        <!-- Быстрые пресеты и поле задачи (скрываются во время таймера) -->
+        <!-- Швидкі пресети та поле завдання (ховаються під час таймера) -->
         <div id="idle-controls" class="idle-controls">
           <div id="presets-grid" class="presets-grid">
-            <button class="preset-btn" data-seconds="600" type="button">10м</button>
-            <button class="preset-btn is-active" data-seconds="1500" type="button">25м</button>
-            <button class="preset-btn" data-seconds="2700" type="button">45м</button>
-            <button class="preset-btn" data-seconds="3600" type="button">60м</button>
+            <button class="preset-btn" data-seconds="600" type="button">10хв</button>
+            <button class="preset-btn is-active" data-seconds="1500" type="button">25хв</button>
+            <button class="preset-btn" data-seconds="2700" type="button">45хв</button>
+            <button class="preset-btn" data-seconds="3600" type="button">60хв</button>
             <button class="preset-btn" data-seconds="30" type="button">30с</button>
           </div>
 
-          <input id="note-input" class="note-input" type="text" maxlength="80" placeholder="Задача (необязательно)..." />
+          <input id="note-input" class="note-input" type="text" maxlength="80" placeholder="Завдання (необов'язково)..." />
         </div>
 
-        <!-- Кнопки управления таймером -->
+        <!-- Кнопки керування таймером -->
         <div class="timer-actions">
           <button id="start-btn" class="btn-primary" type="button">▶ Старт</button>
           <button id="pause-btn" class="btn-secondary is-hidden" type="button">⏸ Пауза</button>
-          <button id="reset-btn" class="icon-btn-lg is-hidden" type="button" title="Сброс" aria-label="Сбросить таймер">↺</button>
+          <button id="reset-btn" class="icon-btn-lg is-hidden" type="button" title="Скинути" aria-label="Скинути таймер">↺</button>
         </div>
       </section>
     </main>
 
-    <!-- Компактный мини-таймер сверху в ТВ-виде -->
+    <!-- Компактний міні-таймер зверху у ТВ-режимі -->
     <div id="mini-timer" class="mini-timer glass-subtle is-hidden">
       <span id="mini-timer-display" class="mini-time">25:00</span>
-      <button id="mini-toggle-btn" class="mini-play" type="button" aria-label="Старт или пауза">▶</button>
-      <button id="mini-exit-tv-btn" class="mini-tv-exit" type="button" title="Обычный вид" aria-label="Выйти из ТВ-вида">
+      <button id="mini-toggle-btn" class="mini-play" type="button" aria-label="Старт або пауза">▶</button>
+      <button id="mini-exit-tv-btn" class="mini-tv-exit" type="button" title="Звичайний вигляд" aria-label="Вийти з ТВ-режиму">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <rect x="2" y="7" width="20" height="15" rx="2" />
           <polyline points="17 2 12 7 7 2" />
@@ -140,45 +140,45 @@
       </button>
     </div>
 
-    <!-- Нижняя панель: сцены слева + музыкальный плеер справа -->
+    <!-- Нижня панель: сцени ліворуч + музичний плеєр праворуч -->
     <footer id="bottom-dock" class="dock">
-      <!-- Лента сцен + добавление своей YouTube-ссылки -->
+      <!-- Стрічка сцен + додавання свого YouTube-посилання -->
       <div class="scene-strip-wrap">
-        <!-- Поповер добавления своей ссылки YouTube -->
-        <div id="custom-link-popover" class="popover popover-left glass is-hidden" role="dialog" aria-label="Добавить своё YouTube-видео">
+        <!-- Поповер додавання свого посилання YouTube -->
+        <div id="custom-link-popover" class="popover popover-left glass is-hidden" role="dialog" aria-label="Додати своє YouTube-відео">
           <div class="popover-head">
-            <span class="popover-title">Своё видео с YouTube</span>
-            <button id="close-link-btn" class="popover-close" type="button" aria-label="Закрыть">✕</button>
+            <span class="popover-title">Своє відео з YouTube</span>
+            <button id="close-link-btn" class="popover-close" type="button" aria-label="Закрити">✕</button>
           </div>
-          <p class="popover-desc">Ссылка сохранится в браузере и появится карточкой в списке сцен.</p>
+          <p class="popover-desc">Посилання збережеться у браузері та з'явиться карткою у списку сцен.</p>
           <form id="custom-link-form" class="link-form">
             <input id="custom-url-input" class="text-input" type="text" placeholder="https://www.youtube.com/watch?v=..." required />
-            <input id="custom-name-input" class="text-input" type="text" maxlength="24" placeholder="Название (необязательно)..." />
+            <input id="custom-name-input" class="text-input" type="text" maxlength="24" placeholder="Назва (необов'язково)..." />
             <p id="custom-url-error" class="form-error is-hidden"></p>
-            <button class="btn-primary btn-full" type="submit">Сохранить и включить</button>
+            <button class="btn-primary btn-full" type="submit">Зберегти та увімкнути</button>
           </form>
         </div>
 
         <div class="scene-bar glass-subtle">
-          <button id="scroll-left-btn" class="scroll-arrow" type="button" aria-label="Листать влево">‹</button>
+          <button id="scroll-left-btn" class="scroll-arrow" type="button" aria-label="Гортати ліворуч">‹</button>
           <div id="scenes-list" class="scenes-list no-scrollbar"></div>
-          <button id="scroll-right-btn" class="scroll-arrow" type="button" aria-label="Листать вправо">›</button>
+          <button id="scroll-right-btn" class="scroll-arrow" type="button" aria-label="Гортати праворуч">›</button>
 
           <div id="video-controls" class="video-controls">
-            <button id="toggle-video-btn" class="ctrl-pill is-active" type="button" title="Переключить видео / арт">
-              🎬 <span id="toggle-video-label">Видео</span>
+            <button id="toggle-video-btn" class="ctrl-pill is-active" type="button" title="Перемкнути відео / арт">
+              🎬 <span id="toggle-video-label">Відео</span>
             </button>
-            <button id="toggle-yt-mute-btn" class="ctrl-icon" type="button" title="Включить / выключить звук видео">🔇</button>
-            <button id="open-link-btn" class="ctrl-icon" type="button" title="Добавить своё видео с YouTube">🔗</button>
+            <button id="toggle-yt-mute-btn" class="ctrl-icon" type="button" title="Увімкнути / вимкнути звук відео">🔇</button>
+            <button id="open-link-btn" class="ctrl-icon" type="button" title="Додати своє відео з YouTube">🔗</button>
           </div>
         </div>
       </div>
 
-      <!-- Виниловый плеер локальной музыки + микшер -->
+      <!-- Вініловий плеєр локальної музики + мікшер -->
       <div class="player-wrap">
-        <div id="mixer-popover" class="popover popover-right glass is-hidden" role="dialog" aria-label="Звук и треки">
+        <div id="mixer-popover" class="popover popover-right glass is-hidden" role="dialog" aria-label="Звук і треки">
           <div class="popover-head">
-            <span class="popover-title">Звук и треки</span>
+            <span class="popover-title">Звук і треки</span>
             <span class="accent-text">♪</span>
           </div>
 
@@ -186,23 +186,23 @@
 
           <div class="mixer-sliders">
             <label class="mixer-row">
-              <div class="mixer-label"><span>Музыка</span><span id="val-music">55%</span></div>
+              <div class="mixer-label"><span>Музика</span><span id="val-music">55%</span></div>
               <input id="slider-music" class="range-slider" type="range" min="0" max="1" step="0.05" value="0.55" />
             </label>
             <label class="mixer-row">
-              <div class="mixer-label"><span>Звук видео (YouTube)</span><span id="val-video">0%</span></div>
+              <div class="mixer-label"><span>Звук відео (YouTube)</span><span id="val-video">0%</span></div>
               <input id="slider-video" class="range-slider" type="range" min="0" max="1" step="0.05" value="0" />
             </label>
             <label class="mixer-row">
-              <div class="mixer-label"><span>Дождь</span><span id="val-rain">10%</span></div>
+              <div class="mixer-label"><span>Дощ</span><span id="val-rain">10%</span></div>
               <input id="slider-rain" class="range-slider" type="range" min="0" max="1" step="0.05" value="0.1" />
             </label>
             <label class="mixer-row">
-              <div class="mixer-label"><span>Камин</span><span id="val-fire">40%</span></div>
+              <div class="mixer-label"><span>Камін</span><span id="val-fire">40%</span></div>
               <input id="slider-fire" class="range-slider" type="range" min="0" max="1" step="0.05" value="0.4" />
             </label>
             <label class="mixer-row">
-              <div class="mixer-label"><span>Винил</span><span id="val-vinyl">20%</span></div>
+              <div class="mixer-label"><span>Вініл</span><span id="val-vinyl">20%</span></div>
               <input id="slider-vinyl" class="range-slider" type="range" min="0" max="1" step="0.05" value="0.2" />
             </label>
           </div>
@@ -229,16 +229,16 @@
           </div>
 
           <div class="player-btns">
-            <button id="music-play-btn" class="btn-play-small" type="button" aria-label="Включить музыку">▶</button>
-            <button id="music-next-btn" class="ctrl-icon-sm" type="button" title="Следующий трек" aria-label="Следующий трек">⏭</button>
-            <button id="mixer-toggle-btn" class="ctrl-icon-sm" type="button" title="Микшер и треки" aria-label="Микшер">🎚</button>
+            <button id="music-play-btn" class="btn-play-small" type="button" aria-label="Увімкнути музику">▶</button>
+            <button id="music-next-btn" class="ctrl-icon-sm" type="button" title="Наступний трек" aria-label="Наступний трек">⏭</button>
+            <button id="mixer-toggle-btn" class="ctrl-icon-sm" type="button" title="Мікшер і треки" aria-label="Мікшер">🎚</button>
           </div>
         </div>
       </div>
     </footer>
   </div>
 
-  <!-- Подключаем чистые модули JavaScript по порядку -->
+  <!-- Підключаємо чисті модулі JavaScript по черзі -->
   <script src="js/data.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/video.js"></script>
