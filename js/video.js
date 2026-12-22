@@ -104,7 +104,7 @@ class VideoBackdrop {
     }
 
     this.ytWrap.classList.remove('is-hidden');
-    this.loadYouTubeVideo(scene.youtubeId, scene.startSeconds ?? 10);
+    this.loadYouTubeVideo(scene.youtubeId, scene.startSeconds ?? 15);
   }
 
   syncTimelapse(progressRatio, durationSeconds, isRunning) {
@@ -231,6 +231,9 @@ class VideoBackdrop {
         onReady: () => {
           this.ytReady = true;
           this.setYouTubeSound(this.videoMuted, this.videoVolume);
+          if (startSeconds > 0) {
+            this.ytPlayer.seekTo(startSeconds, true);
+          }
           this.ytPlayer.playVideo();
         },
         onStateChange: (event) => {
