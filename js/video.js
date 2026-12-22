@@ -1,10 +1,26 @@
 class VideoBackdrop {
   constructor() {
+    const backdrop = document.querySelector('.backdrop');
     this.artPrevEl = document.getElementById('backdrop-art-prev');
     this.artEl = document.getElementById('backdrop-art');
+
+    const ensureVideo = (id) => {
+      let v = document.getElementById(id);
+      if (!v && backdrop) {
+        v = document.createElement('video');
+        v.id = id;
+        v.className = 'backdrop-video';
+        v.muted = true;
+        v.playsInline = true;
+        v.preload = 'auto';
+        backdrop.insertBefore(v, document.getElementById('youtube-wrap'));
+      }
+      return v;
+    };
+
     this.videos = [
-      document.getElementById('backdrop-video-a'),
-      document.getElementById('backdrop-video-b'),
+      ensureVideo('backdrop-video-a'),
+      ensureVideo('backdrop-video-b'),
     ];
     this.activeSlot = 0;
     this.swapId = 0;
@@ -19,7 +35,7 @@ class VideoBackdrop {
     this.ytApiLoading = false;
     this.currentYtId = null;
     this.pendingScene = null;
-    this.currentArtSrc = this.artEl.getAttribute('src') || '';
+    this.currentArtSrc = this.artEl ? (this.artEl.getAttribute('src') || '') : '';
 
     this.videoMuted = true;
     this.videoVolume = 0.65;
@@ -49,7 +65,7 @@ class VideoBackdrop {
     const prevSrc = this.currentArtSrc;
     this.currentArtSrc = nextSrc;
 
-    if (prevSrc) {
+    if (prevSrc && this.artPrevEl) {
       this.artPrevEl.src = prevSrc;
     }
 
@@ -130,13 +146,23 @@ class VideoBackdrop {
       }, 780);
     };
 
-    incoming.onloadeddata = () => {
+    let revealed = false;
+    const onReady = () => {
+      if (revealed) return;
+      revealed = true;
       incoming.onloadeddata = null;
+      incoming.oncanplay = null;
       revealIncoming();
     };
 
+    incoming.onloadeddata = onReady;
+    incoming.oncanplay = onReady;
+
     incoming.src = nextSrc;
     incoming.load();
+    if (incoming.readyState >= 2) {
+      onReady();
+    }
   }
 
   setScene(scene, useVideo) {
