@@ -117,9 +117,22 @@ input {
   opacity: 1;
 }
 
+.backdrop-video {
+  z-index: 1;
+}
+
+.backdrop-video.is-front {
+  z-index: 2;
+}
+
+.backdrop-scrim {
+  z-index: 4;
+}
+
 .youtube-wrap {
   position: absolute;
   inset: 0;
+  z-index: 3;
   pointer-events: none;
   overflow: hidden;
   opacity: 0;

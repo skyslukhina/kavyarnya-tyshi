@@ -2,7 +2,14 @@ class VideoBackdrop {
   constructor() {
     this.artPrevEl = document.getElementById('backdrop-art-prev');
     this.artEl = document.getElementById('backdrop-art');
-    this.videoEl = document.getElementById('backdrop-video');
+    this.videos = [
+      document.getElementById('backdrop-video-a'),
+      document.getElementById('backdrop-video-b'),
+    ];
+    this.activeSlot = 0;
+    this.swapId = 0;
+    this.cleanupTimer = null;
+
     this.ytWrap = document.getElementById('youtube-wrap');
     this.scrimEl = document.getElementById('backdrop-scrim');
     this.tapBtn = document.getElementById('tap-to-play-btn');
@@ -13,7 +20,6 @@ class VideoBackdrop {
     this.currentYtId = null;
     this.pendingScene = null;
     this.currentArtSrc = this.artEl.getAttribute('src') || '';
-    this.videoSwitchTimer = null;
 
     this.videoMuted = true;
     this.videoVolume = 0.65;
@@ -22,20 +28,20 @@ class VideoBackdrop {
 
     this.tapBtn.addEventListener('click', () => {
       if (this.activeScene && this.activeScene.localLoop) {
-        this.videoEl.play().catch(() => {});
+        this.currentVideo().play().catch(() => {});
       } else if (this.ytPlayer) {
         this.ytPlayer.playVideo();
       }
       this.tapBtn.classList.add('is-hidden');
     });
+  }
 
-    this.videoEl.addEventListener('loadeddata', () => {
-      if (this.activeScene && (this.activeScene.localVideo || (this.useVideo && this.activeScene.localLoop))) {
-        requestAnimationFrame(() => {
-          this.videoEl.classList.add('is-visible');
-        });
-      }
-    });
+  currentVideo() {
+    return this.videos[this.activeSlot];
+  }
+
+  standbyVideo() {
+    return this.videos[1 - this.activeSlot];
   }
 
   crossfadeArtwork(nextSrc) {
@@ -63,40 +69,74 @@ class VideoBackdrop {
     loader.src = nextSrc;
   }
 
-  swapLocalVideo(nextSrc, { loop, muted, volume, autoPlay }) {
-    window.clearTimeout(this.videoSwitchTimer);
+  hideAllLocalVideos() {
+    this.swapId += 1;
+    window.clearTimeout(this.cleanupTimer);
+    this.videos.forEach((v) => {
+      v.classList.remove('is-visible', 'is-front');
+    });
+    this.cleanupTimer = window.setTimeout(() => {
+      this.videos.forEach((v) => v.pause());
+    }, 800);
+  }
 
-    const sameSrc = this.videoEl.getAttribute('src') === nextSrc;
-    if (sameSrc) {
-      this.videoEl.loop = loop;
-      this.videoEl.muted = muted;
-      this.videoEl.volume = volume;
-      this.videoEl.classList.add('is-visible');
-      if (autoPlay) {
-        this.videoEl.play().catch(() => {});
-      }
+  swapLocalVideo(nextSrc, { loop, muted, volume, autoPlay }) {
+    const cur = this.currentVideo();
+    if (cur.getAttribute('src') === nextSrc && cur.classList.contains('is-visible')) {
+      cur.loop = loop;
+      cur.muted = muted;
+      cur.volume = volume;
+      if (autoPlay && cur.paused) cur.play().catch(() => {});
       return;
     }
 
-    this.videoEl.classList.remove('is-visible');
-    this.videoSwitchTimer = window.setTimeout(() => {
-      this.videoEl.pause();
-      this.videoEl.loop = loop;
-      this.videoEl.playbackRate = 1;
-      this.videoEl.muted = muted;
-      this.videoEl.volume = volume;
-      this.videoEl.src = nextSrc;
-      this.videoEl.load();
+    const token = ++this.swapId;
+    window.clearTimeout(this.cleanupTimer);
+
+    const nextSlot = 1 - this.activeSlot;
+    const incoming = this.videos[nextSlot];
+    const outgoing = cur;
+
+    incoming.pause();
+    incoming.classList.remove('is-visible', 'is-front');
+    incoming.loop = loop;
+    incoming.playbackRate = 1;
+    incoming.muted = muted;
+    incoming.volume = volume;
+
+    const revealIncoming = () => {
+      if (this.swapId !== token) return;
+      this.activeSlot = nextSlot;
+
+      outgoing.classList.remove('is-front');
+      incoming.classList.add('is-front');
+      void incoming.offsetWidth;
+      incoming.classList.add('is-visible');
 
       if (autoPlay) {
-        this.videoEl.play().catch(() => {
-          this.videoEl.muted = true;
-          this.videoEl.play().catch(() => {
+        incoming.play().catch(() => {
+          incoming.muted = true;
+          incoming.play().catch(() => {
             this.tapBtn.classList.remove('is-hidden');
           });
         });
       }
-    }, 260);
+
+      this.cleanupTimer = window.setTimeout(() => {
+        if (this.swapId !== token) return;
+        outgoing.classList.remove('is-visible');
+        outgoing.pause();
+        outgoing.muted = true;
+      }, 780);
+    };
+
+    incoming.onloadeddata = () => {
+      incoming.onloadeddata = null;
+      revealIncoming();
+    };
+
+    incoming.src = nextSrc;
+    incoming.load();
   }
 
   setScene(scene, useVideo) {
@@ -120,9 +160,7 @@ class VideoBackdrop {
     if (!useVideo) {
       this.stopYouTube();
       this.ytWrap.classList.remove('is-visible');
-      window.clearTimeout(this.videoSwitchTimer);
-      this.videoEl.classList.remove('is-visible');
-      this.videoSwitchTimer = window.setTimeout(() => this.videoEl.pause(), 450);
+      this.hideAllLocalVideos();
       return;
     }
 
@@ -139,9 +177,7 @@ class VideoBackdrop {
       return;
     }
 
-    window.clearTimeout(this.videoSwitchTimer);
-    this.videoEl.classList.remove('is-visible');
-    this.videoSwitchTimer = window.setTimeout(() => this.videoEl.pause(), 450);
+    this.hideAllLocalVideos();
 
     if (!scene.youtubeId) {
       this.stopYouTube();
@@ -154,7 +190,7 @@ class VideoBackdrop {
 
   syncTimelapse(progressRatio, durationSeconds, isRunning) {
     if (!this.activeScene || !this.activeScene.localVideo) return;
-    const vid = this.videoEl;
+    const vid = this.currentVideo();
     if (!Number.isFinite(vid.duration) || vid.duration <= 0) return;
 
     const clamped = Math.max(0, Math.min(1, progressRatio));
@@ -182,11 +218,12 @@ class VideoBackdrop {
     this.videoVolume = volume;
 
     if (this.activeScene && this.activeScene.localLoop) {
+      const vid = this.currentVideo();
       const vol = Math.max(0, Math.min(1, volume));
-      this.videoEl.muted = muted || vol === 0;
-      this.videoEl.volume = vol;
-      if (!this.videoEl.muted && this.videoEl.paused && this.useVideo) {
-        this.videoEl.play().catch(() => {});
+      vid.muted = muted || vol === 0;
+      vid.volume = vol;
+      if (!vid.muted && vid.paused && this.useVideo) {
+        vid.play().catch(() => {});
       }
       return;
     }
