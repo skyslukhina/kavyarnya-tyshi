@@ -352,10 +352,166 @@ function deleteCustomScene(sceneId) {
   showToast('Видалено', 'Відео прибрано зі списку.');
 }
 
+const DYNAMIC_THEME_VARS = [
+  '--bg-dark',
+  '--surface-1',
+  '--surface-2',
+  '--surface-subtle',
+  '--control-bg',
+  '--secondary-bg',
+  '--track-bg',
+  '--cream',
+  '--latte',
+  '--caramel',
+  '--lantern',
+  '--border',
+  '--border-subtle',
+  '--border-hover',
+  '--border-strong',
+  '--accent-soft',
+  '--accent-pill',
+  '--accent-glow',
+  '--dot-glow',
+  '--shadow-deep',
+];
+
+function clearDynamicPalette() {
+  const root = document.documentElement;
+  DYNAMIC_THEME_VARS.forEach((v) => root.style.removeProperty(v));
+}
+
+function applyDynamicPalette(hue, sat) {
+  const h = Math.round(((hue % 360) + 360) % 360);
+  const bgSat = Math.round(Math.min(Math.max(sat * 0.45, 14), 28));
+  const accSat = Math.round(Math.min(Math.max(sat * 0.85, 42), 68));
+  const lightSat = Math.round(Math.min(Math.max(sat * 0.92, 48), 78));
+  const root = document.documentElement;
+
+  const vars = {
+    '--bg-dark': `hsl(${h}, ${bgSat}%, 9%)`,
+    '--surface-1': `hsla(${h}, ${bgSat}%, 15%, 0.88)`,
+    '--surface-2': `hsla(${h}, ${bgSat}%, 10%, 0.92)`,
+    '--surface-subtle': `hsla(${h}, ${bgSat}%, 12%, 0.72)`,
+    '--control-bg': `hsla(${h}, ${bgSat}%, 10%, 0.62)`,
+    '--secondary-bg': `hsl(${h}, ${bgSat}%, 17%)`,
+    '--track-bg': `hsl(${h}, ${bgSat}%, 20%)`,
+    '--cream': `hsl(${h}, 24%, 95%)`,
+    '--latte': `hsl(${h}, 20%, 72%)`,
+    '--caramel': `hsl(${h}, ${accSat}%, 64%)`,
+    '--lantern': `hsl(${h}, ${lightSat}%, 76%)`,
+    '--border': `hsla(${h}, ${lightSat}%, 76%, 0.2)`,
+    '--border-subtle': `hsla(${h}, ${lightSat}%, 76%, 0.15)`,
+    '--border-hover': `hsla(${h}, ${lightSat}%, 76%, 0.48)`,
+    '--border-strong': `hsla(${h}, ${lightSat}%, 76%, 0.62)`,
+    '--accent-soft': `hsla(${h}, ${accSat}%, 64%, 0.22)`,
+    '--accent-pill': `hsla(${h}, ${accSat}%, 64%, 0.16)`,
+    '--accent-glow': `hsla(${h}, ${lightSat}%, 76%, 0.35)`,
+    '--dot-glow': `hsla(${h}, ${lightSat}%, 76%, 0.82)`,
+    '--shadow-deep': `hsla(${h}, ${bgSat}%, 4%, 0.74)`,
+  };
+
+  Object.entries(vars).forEach(([k, val]) => root.style.setProperty(k, val));
+}
+
+function rgbToHsl(r, g, b) {
+  const rn = r / 255;
+  const gn = g / 255;
+  const bn = b / 255;
+  const max = Math.max(rn, gn, bn);
+  const min = Math.min(rn, gn, bn);
+  const l = (max + min) / 2;
+  const d = max - min;
+  if (d === 0) return [0, 0, l];
+
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  let h = 0;
+  if (max === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60;
+  else if (max === gn) h = ((bn - rn) / d + 2) * 60;
+  else h = ((rn - gn) / d + 4) * 60;
+  return [h, s, l];
+}
+
+function extractDominantPalette(imageUrl) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      try {
+        const w = 48;
+        const h = 27;
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const cropY = Math.round(img.naturalHeight * 0.14);
+        const cropH = Math.round(img.naturalHeight * 0.72);
+        ctx.drawImage(img, 0, cropY, img.naturalWidth, cropH, 0, 0, w, h);
+
+        const data = ctx.getImageData(0, 0, w, h).data;
+        const bins = Array.from({ length: 36 }, () => ({ weight: 0, hSum: 0, sSum: 0 }));
+
+        for (let i = 0; i < data.length; i += 4) {
+          const [hue, sat, light] = rgbToHsl(data[i], data[i + 1], data[i + 2]);
+          if (light < 0.12 || light > 0.88 || sat < 0.14) continue;
+          const weight = sat * sat * (1 - Math.abs(light - 0.5) * 1.1);
+          const idx = Math.floor(hue / 10) % 36;
+          bins[idx].weight += weight;
+          bins[idx].hSum += hue * weight;
+          bins[idx].sSum += sat * 100 * weight;
+        }
+
+        let best = null;
+        bins.forEach((bin) => {
+          if (!best || bin.weight > best.weight) best = bin;
+        });
+
+        if (!best || best.weight < 0.2) {
+          resolve({ h: 32, s: 22 });
+          return;
+        }
+        resolve({
+          h: Math.round(best.hSum / best.weight),
+          s: Math.round(best.sSum / best.weight),
+        });
+      } catch {
+        resolve(null);
+      }
+    };
+    img.onerror = () => resolve(null);
+    img.src = imageUrl;
+  });
+}
+
+function applySceneTheme(scene) {
+  if (!scene.isCustom) {
+    clearDynamicPalette();
+    document.documentElement.dataset.theme = scene.theme || 'warm';
+    return;
+  }
+
+  document.documentElement.dataset.theme = 'custom';
+  if (scene.palette) {
+    applyDynamicPalette(scene.palette.h, scene.palette.s);
+    return;
+  }
+
+  clearDynamicPalette();
+  document.documentElement.dataset.theme = 'warm';
+  extractDominantPalette(scene.artwork).then((palette) => {
+    if (!palette) return;
+    scene.palette = palette;
+    saveJSON(STORAGE_KEYS.customScenes, state.customScenes);
+    if (state.sceneId === scene.id) {
+      document.documentElement.dataset.theme = 'custom';
+      applyDynamicPalette(palette.h, palette.s);
+    }
+  });
+}
+
 function selectScene(sceneId) {
   state.sceneId = sceneId;
   const scene = getActiveScene();
-  document.documentElement.dataset.theme = scene.theme || 'warm';
+  applySceneTheme(scene);
   savePrefs();
 
   const isChallenge = scene.mode === 'challenge';
