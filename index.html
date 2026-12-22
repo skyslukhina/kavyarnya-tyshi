@@ -22,7 +22,8 @@
 
   <!-- Кнопка ручного запуску відео, якщо мобільний браузер заблокував автоплей -->
   <button id="tap-to-play-btn" class="tap-to-play glass-subtle is-hidden" type="button">
-    ▶ Запустити відео
+    <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3" /></svg>
+    <span>Запустити відео</span>
   </button>
 
   <!-- Спливаючі сповіщення -->
@@ -34,8 +35,8 @@
     <header id="top-header" class="header">
       <div class="brand">
         <svg class="brand-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <path d="M18 17C16.5 14.5 19.5 12 18 9" stroke="#F6EDE2" stroke-width="1.6" stroke-linecap="round" class="steam" />
-          <path d="M24 16C22.5 13 25.5 10.5 24 7" stroke="#F7C873" stroke-width="1.7" stroke-linecap="round" class="steam steam-2" />
+          <path d="M18 17C16.5 14.5 19.5 12 18 9" stroke="#F6EDE2" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M24 16C22.5 13 25.5 10.5 24 7" stroke="#F7C873" stroke-width="1.7" stroke-linecap="round" />
           <ellipse cx="23" cy="39" rx="15" ry="3.8" fill="#3B2922" />
           <path d="M34 25.5H37.2C39.3 25.5 40.6 27 40.6 29C40.6 31.1 39.2 32.8 36.8 32.8H33.5" stroke="#F0DEC8" stroke-width="2.8" stroke-linecap="round" />
           <path d="M12.5 22.5H34.5V30.5C34.5 34.8 30.8 37.8 23.5 37.8C16.2 37.8 12.5 34.8 12.5 30.5V22.5Z" fill="#EAD6C0" />
@@ -45,7 +46,7 @@
       </div>
 
       <button id="tv-mode-btn" class="btn-tv glass-subtle" type="button" title="ТВ-режим та повний екран (клавіша H)">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="7" width="20" height="15" rx="2" />
           <polyline points="17 2 12 7 7 2" />
         </svg>
@@ -63,7 +64,7 @@
           </div>
 
           <button id="auto-tv-btn" class="icon-btn is-accent" type="button" title="Авто ТВ-режим через 4 сек бездіяльності">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" />
             </svg>
           </button>
@@ -71,7 +72,7 @@
 
         <!-- Індикатор для режиму «Свічка і Лід» -->
         <div id="challenge-badge" class="challenge-badge is-hidden">
-          <span id="challenge-icon">🕯️</span>
+          <span id="challenge-icon" class="challenge-icon"></span>
           <span id="challenge-name">Свічка</span>
           <span class="dot">·</span>
           <span id="challenge-pct" class="pct">100%</span>
@@ -79,7 +80,9 @@
 
         <!-- Цифри таймера + зручні кнопки - і + -->
         <div class="timer-row">
-          <button id="step-minus-btn" class="step-btn" type="button" aria-label="Зменшити час">−</button>
+          <button id="step-minus-btn" class="step-btn" type="button" aria-label="Зменшити час">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12" /></svg>
+          </button>
 
           <button id="timer-display" class="timer-display" type="button" title="Натисніть, щоб ввести хвилини">
             25:00
@@ -90,7 +93,9 @@
             <span>хв</span>
           </form>
 
-          <button id="step-plus-btn" class="step-btn" type="button" aria-label="Збільшити час">+</button>
+          <button id="step-plus-btn" class="step-btn" type="button" aria-label="Збільшити час">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+          </button>
         </div>
 
         <!-- Слайдер вибору часу (ховається, коли таймер запущено) -->
@@ -121,9 +126,20 @@
 
         <!-- Кнопки керування таймером -->
         <div class="timer-actions">
-          <button id="start-btn" class="btn-primary" type="button">▶ Старт</button>
-          <button id="pause-btn" class="btn-secondary is-hidden" type="button">⏸ Пауза</button>
-          <button id="reset-btn" class="icon-btn-lg is-hidden" type="button" title="Скинути" aria-label="Скинути таймер">↺</button>
+          <button id="start-btn" class="btn-primary" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3" /></svg>
+            <span id="start-btn-label">Старт</span>
+          </button>
+          <button id="pause-btn" class="btn-secondary is-hidden" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="10" y1="5" x2="10" y2="19" /><line x1="14" y1="5" x2="14" y2="19" /></svg>
+            <span>Пауза</span>
+          </button>
+          <button id="reset-btn" class="icon-btn-lg is-hidden" type="button" title="Скинути" aria-label="Скинути таймер">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
         </div>
       </section>
     </main>
@@ -131,9 +147,9 @@
     <!-- Компактний міні-таймер зверху у ТВ-режимі -->
     <div id="mini-timer" class="mini-timer glass-subtle is-hidden">
       <span id="mini-timer-display" class="mini-time">25:00</span>
-      <button id="mini-toggle-btn" class="mini-play" type="button" aria-label="Старт або пауза">▶</button>
+      <button id="mini-toggle-btn" class="mini-play" type="button" aria-label="Старт або пауза"></button>
       <button id="mini-exit-tv-btn" class="mini-tv-exit" type="button" title="Звичайний вигляд" aria-label="Вийти з ТВ-режиму">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="7" width="20" height="15" rx="2" />
           <polyline points="17 2 12 7 7 2" />
         </svg>
@@ -148,7 +164,9 @@
         <div id="custom-link-popover" class="popover popover-left glass is-hidden" role="dialog" aria-label="Додати своє YouTube-відео">
           <div class="popover-head">
             <span class="popover-title">Своє відео з YouTube</span>
-            <button id="close-link-btn" class="popover-close" type="button" aria-label="Закрити">✕</button>
+            <button id="close-link-btn" class="popover-close" type="button" aria-label="Закрити">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+            </button>
           </div>
           <p class="popover-desc">Посилання збережеться у браузері та з'явиться карткою у списку сцен.</p>
           <form id="custom-link-form" class="link-form">
@@ -160,16 +178,32 @@
         </div>
 
         <div class="scene-bar glass-subtle">
-          <button id="scroll-left-btn" class="scroll-arrow" type="button" aria-label="Гортати ліворуч">‹</button>
+          <button id="scroll-left-btn" class="scroll-arrow" type="button" aria-label="Гортати ліворуч">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+          </button>
           <div id="scenes-list" class="scenes-list no-scrollbar"></div>
-          <button id="scroll-right-btn" class="scroll-arrow" type="button" aria-label="Гортати праворуч">›</button>
+          <button id="scroll-right-btn" class="scroll-arrow" type="button" aria-label="Гортати праворуч">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+          </button>
 
           <div id="video-controls" class="video-controls">
             <button id="toggle-video-btn" class="ctrl-pill is-active" type="button" title="Перемкнути відео / арт">
-              🎬 <span id="toggle-video-label">Відео</span>
+              <svg class="icon icon-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
+                <line x1="7" y1="2" x2="7" y2="22" /><line x1="17" y1="2" x2="17" y2="22" />
+                <line x1="2" y1="12" x2="22" y2="12" /><line x1="2" y1="7" x2="7" y2="7" />
+                <line x1="2" y1="17" x2="7" y2="17" /><line x1="17" y1="17" x2="22" y2="17" />
+                <line x1="17" y1="7" x2="22" y2="7" />
+              </svg>
+              <span id="toggle-video-label">Відео</span>
             </button>
-            <button id="toggle-yt-mute-btn" class="ctrl-icon" type="button" title="Увімкнути / вимкнути звук відео">🔇</button>
-            <button id="open-link-btn" class="ctrl-icon" type="button" title="Додати своє відео з YouTube">🔗</button>
+            <button id="toggle-yt-mute-btn" class="ctrl-icon" type="button" title="Увімкнути / вимкнути звук відео" aria-label="Звук відео"></button>
+            <button id="open-link-btn" class="ctrl-icon" type="button" title="Додати своє відео з YouTube" aria-label="Своє посилання YouTube">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 17H7A5 5 0 0 1 7 7h2" /><path d="M15 7h2a5 5 0 1 1 0 10h-2" />
+                <line x1="8" y1="12" x2="16" y2="12" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
@@ -179,7 +213,11 @@
         <div id="mixer-popover" class="popover popover-right glass is-hidden" role="dialog" aria-label="Звук і треки">
           <div class="popover-head">
             <span class="popover-title">Звук і треки</span>
-            <span class="accent-text">♪</span>
+            <svg class="icon icon-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
           </div>
 
           <div id="tracks-grid" class="tracks-grid"></div>
@@ -229,9 +267,21 @@
           </div>
 
           <div class="player-btns">
-            <button id="music-play-btn" class="btn-play-small" type="button" aria-label="Увімкнути музику">▶</button>
-            <button id="music-next-btn" class="ctrl-icon-sm" type="button" title="Наступний трек" aria-label="Наступний трек">⏭</button>
-            <button id="mixer-toggle-btn" class="ctrl-icon-sm" type="button" title="Мікшер і треки" aria-label="Мікшер">🎚</button>
+            <button id="music-play-btn" class="btn-play-small" type="button" aria-label="Увімкнути музику"></button>
+            <button id="music-next-btn" class="ctrl-icon-sm" type="button" title="Наступний трек" aria-label="Наступний трек">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 4 15 12 5 20 5 4" /><line x1="19" y1="5" x2="19" y2="19" />
+              </svg>
+            </button>
+            <button id="mixer-toggle-btn" class="ctrl-icon-sm" type="button" title="Мікшер і треки" aria-label="Мікшер">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="21" y1="4" x2="14" y2="4" /><line x1="10" y1="4" x2="3" y2="4" />
+                <line x1="21" y1="12" x2="12" y2="12" /><line x1="8" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="20" x2="16" y2="20" /><line x1="12" y1="20" x2="3" y2="20" />
+                <line x1="14" y1="2" x2="14" y2="6" /><line x1="8" y1="10" x2="8" y2="14" />
+                <line x1="16" y1="18" x2="16" y2="22" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
