@@ -1,5 +1,6 @@
 class VideoBackdrop {
   constructor() {
+    this.artPrevEl = document.getElementById('backdrop-art-prev');
     this.artEl = document.getElementById('backdrop-art');
     this.videoEl = document.getElementById('backdrop-video');
     this.ytWrap = document.getElementById('youtube-wrap');
@@ -11,6 +12,8 @@ class VideoBackdrop {
     this.ytApiLoading = false;
     this.currentYtId = null;
     this.pendingScene = null;
+    this.currentArtSrc = this.artEl.getAttribute('src') || '';
+    this.videoSwitchTimer = null;
 
     this.videoMuted = true;
     this.videoVolume = 0.65;
@@ -28,82 +31,124 @@ class VideoBackdrop {
 
     this.videoEl.addEventListener('loadeddata', () => {
       if (this.activeScene && (this.activeScene.localVideo || (this.useVideo && this.activeScene.localLoop))) {
-        this.videoEl.classList.remove('is-hidden');
+        requestAnimationFrame(() => {
+          this.videoEl.classList.add('is-visible');
+        });
       }
     });
+  }
+
+  crossfadeArtwork(nextSrc) {
+    if (!nextSrc || this.currentArtSrc === nextSrc) return;
+    const prevSrc = this.currentArtSrc;
+    this.currentArtSrc = nextSrc;
+
+    if (prevSrc) {
+      this.artPrevEl.src = prevSrc;
+    }
+
+    this.artEl.classList.remove('is-visible');
+    const loader = new Image();
+    loader.onload = () => {
+      if (this.currentArtSrc !== nextSrc) return;
+      this.artEl.src = nextSrc;
+      void this.artEl.offsetWidth;
+      this.artEl.classList.add('is-visible');
+    };
+    loader.onerror = () => {
+      if (this.currentArtSrc !== nextSrc) return;
+      this.artEl.src = nextSrc;
+      this.artEl.classList.add('is-visible');
+    };
+    loader.src = nextSrc;
+  }
+
+  swapLocalVideo(nextSrc, { loop, muted, volume, autoPlay }) {
+    window.clearTimeout(this.videoSwitchTimer);
+
+    const sameSrc = this.videoEl.getAttribute('src') === nextSrc;
+    if (sameSrc) {
+      this.videoEl.loop = loop;
+      this.videoEl.muted = muted;
+      this.videoEl.volume = volume;
+      this.videoEl.classList.add('is-visible');
+      if (autoPlay) {
+        this.videoEl.play().catch(() => {});
+      }
+      return;
+    }
+
+    this.videoEl.classList.remove('is-visible');
+    this.videoSwitchTimer = window.setTimeout(() => {
+      this.videoEl.pause();
+      this.videoEl.loop = loop;
+      this.videoEl.playbackRate = 1;
+      this.videoEl.muted = muted;
+      this.videoEl.volume = volume;
+      this.videoEl.src = nextSrc;
+      this.videoEl.load();
+
+      if (autoPlay) {
+        this.videoEl.play().catch(() => {
+          this.videoEl.muted = true;
+          this.videoEl.play().catch(() => {
+            this.tapBtn.classList.remove('is-hidden');
+          });
+        });
+      }
+    }, 260);
   }
 
   setScene(scene, useVideo) {
     this.activeScene = scene;
     this.useVideo = useVideo;
-    this.artEl.src = scene.artwork;
+    this.crossfadeArtwork(scene.artwork);
     this.tapBtn.classList.add('is-hidden');
 
     if (scene.localVideo) {
       this.stopYouTube();
-      this.ytWrap.style.opacity = '0';
-      this.ytWrap.classList.add('is-hidden');
-
-      this.videoEl.loop = false;
-      this.videoEl.muted = true;
-      if (this.videoEl.getAttribute('src') !== scene.localVideo) {
-        this.videoEl.classList.add('is-hidden');
-        this.videoEl.src = scene.localVideo;
-        this.videoEl.load();
-      } else {
-        this.videoEl.classList.remove('is-hidden');
-      }
+      this.ytWrap.classList.remove('is-visible');
+      this.swapLocalVideo(scene.localVideo, {
+        loop: false,
+        muted: true,
+        volume: 0,
+        autoPlay: false,
+      });
       return;
     }
 
     if (!useVideo) {
       this.stopYouTube();
-      this.ytWrap.style.opacity = '0';
-      this.ytWrap.classList.add('is-hidden');
-      this.videoEl.pause();
-      this.videoEl.classList.add('is-hidden');
+      this.ytWrap.classList.remove('is-visible');
+      window.clearTimeout(this.videoSwitchTimer);
+      this.videoEl.classList.remove('is-visible');
+      this.videoSwitchTimer = window.setTimeout(() => this.videoEl.pause(), 450);
       return;
     }
 
     if (scene.localLoop) {
       this.stopYouTube();
-      this.ytWrap.style.opacity = '0';
-      this.ytWrap.classList.add('is-hidden');
-
-      this.videoEl.loop = true;
-      this.videoEl.playbackRate = 1;
+      this.ytWrap.classList.remove('is-visible');
       const vol = Math.max(0, Math.min(1, this.videoVolume));
-      this.videoEl.muted = this.videoMuted || vol === 0;
-      this.videoEl.volume = vol;
-
-      if (this.videoEl.getAttribute('src') !== scene.localLoop) {
-        this.videoEl.classList.add('is-hidden');
-        this.videoEl.src = scene.localLoop;
-        this.videoEl.load();
-      } else {
-        this.videoEl.classList.remove('is-hidden');
-      }
-
-      this.videoEl.play().catch(() => {
-        this.videoEl.muted = true;
-        this.videoEl.play().catch(() => {
-          this.tapBtn.classList.remove('is-hidden');
-        });
+      this.swapLocalVideo(scene.localLoop, {
+        loop: true,
+        muted: this.videoMuted || vol === 0,
+        volume: vol,
+        autoPlay: true,
       });
       return;
     }
 
-    this.videoEl.pause();
-    this.videoEl.classList.add('is-hidden');
+    window.clearTimeout(this.videoSwitchTimer);
+    this.videoEl.classList.remove('is-visible');
+    this.videoSwitchTimer = window.setTimeout(() => this.videoEl.pause(), 450);
 
     if (!scene.youtubeId) {
       this.stopYouTube();
-      this.ytWrap.style.opacity = '0';
-      this.ytWrap.classList.add('is-hidden');
+      this.ytWrap.classList.remove('is-visible');
       return;
     }
 
-    this.ytWrap.classList.remove('is-hidden');
     this.loadYouTubeVideo(scene.youtubeId, scene.startSeconds ?? 15);
   }
 
@@ -165,10 +210,11 @@ class VideoBackdrop {
   loadYouTubeVideo(videoId, startSeconds) {
     if (this.ytReady && this.ytPlayer && this.currentYtId === videoId) {
       this.ytPlayer.playVideo();
+      this.ytWrap.classList.add('is-visible');
       return;
     }
 
-    this.ytWrap.style.opacity = '0';
+    this.ytWrap.classList.remove('is-visible');
     this.pendingScene = { videoId, startSeconds };
 
     if (window.YT && window.YT.Player) {
@@ -198,7 +244,7 @@ class VideoBackdrop {
 
     if (this.ytReady && this.ytPlayer) {
       this.currentYtId = videoId;
-      this.ytWrap.style.opacity = '0';
+      this.ytWrap.classList.remove('is-visible');
       if (this.videoMuted) this.ytPlayer.mute();
       this.ytPlayer.loadVideoById({ videoId, startSeconds });
       return;
@@ -239,18 +285,18 @@ class VideoBackdrop {
         onStateChange: (event) => {
           const state = event.data;
           if (state === window.YT.PlayerState.PLAYING) {
-            this.ytWrap.style.opacity = '1';
+            this.ytWrap.classList.add('is-visible');
             this.tapBtn.classList.add('is-hidden');
           } else if (state === window.YT.PlayerState.ENDED) {
             this.ytPlayer.seekTo(startSeconds, true);
             this.ytPlayer.playVideo();
           } else if (state === window.YT.PlayerState.PAUSED || state === window.YT.PlayerState.CUED) {
-            this.ytWrap.style.opacity = '0';
+            this.ytWrap.classList.remove('is-visible');
             this.tapBtn.classList.remove('is-hidden');
           }
         },
         onError: () => {
-          this.ytWrap.style.opacity = '0';
+          this.ytWrap.classList.remove('is-visible');
           this.tapBtn.classList.add('is-hidden');
         },
       },
