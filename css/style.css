@@ -1048,28 +1048,36 @@ input {
 }
 
 .card-mini-btn {
-  width: 20px;
-  height: 20px;
-  border: 0;
-  border-radius: 6px;
-  background: rgba(20, 14, 12, 0.65);
-  color: rgba(246, 237, 226, 0.65);
+  width: 22px;
+  height: 22px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: rgba(14, 12, 16, 0.58);
+  color: rgba(255, 255, 255, 0.52);
   font-size: 11px;
   line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.2s ease;
 }
 
 .card-mini-btn:hover {
-  background: rgba(20, 14, 12, 0.9);
+  background: rgba(14, 12, 16, 0.88);
   color: var(--cream);
 }
 
 .card-mini-btn.is-fav {
-  color: var(--lantern);
+  background: rgba(28, 22, 12, 0.86);
+  border-color: rgba(255, 209, 102, 0.6);
+  color: #ffd166;
+  box-shadow: 0 0 10px rgba(255, 209, 102, 0.35);
+}
+
+.card-mini-btn.is-fav svg {
+  fill: #ffd166;
+  filter: drop-shadow(0 0 4px rgba(255, 209, 102, 0.75));
 }
 
 .video-controls {
