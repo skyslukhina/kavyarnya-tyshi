@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Кав'ярня Тиші — Таймер для навчання</title>
+  <title>Solace — Простір фокусу та навчання</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
 </head>
 <body>
-  
   <div class="backdrop" aria-hidden="true">
     <img id="backdrop-art-prev" class="backdrop-art" src="assets/images/fireplace.jpg" alt="" />
     <img id="backdrop-art" class="backdrop-art is-visible" src="assets/images/fireplace.jpg" alt="" />
@@ -30,29 +29,28 @@
   <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
 
   <div id="app" class="app">
-    
     <header id="top-header" class="header">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
           <svg class="brand-svg" viewBox="0 0 32 32" fill="none">
             <defs>
-              <linearGradient id="brandGold" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FCE3B4" />
-                <stop offset="55%" stop-color="#F7C873" />
-                <stop offset="100%" stop-color="#E08B45" />
+              <linearGradient id="solaceGold" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF4D6" />
+                <stop offset="55%" stop-color="#E6C687" />
+                <stop offset="100%" stop-color="#C99E5B" />
               </linearGradient>
             </defs>
-            <path class="steam-line" d="M13 11.2C13 9.4 15 9.1 15 7.2" stroke="url(#brandGold)" stroke-width="1.4" stroke-linecap="round" />
-            <path class="steam-line steam-line-2" d="M17.2 10.6C17.2 9.1 19 8.8 19 7.2" stroke="#F6EDE2" stroke-opacity="0.7" stroke-width="1.25" stroke-linecap="round" />
-            <path d="M8.5 14.5H21.5V19C21.5 22.3 18.8 24.8 15 24.8C11.2 24.8 8.5 22.3 8.5 19V14.5Z" stroke="url(#brandGold)" stroke-width="1.6" stroke-linejoin="round" />
-            <path d="M21.5 16.2H23.2C24.7 16.2 25.8 17.2 25.8 18.6C25.8 20 24.7 21 23.2 21H21.2" stroke="url(#brandGold)" stroke-width="1.5" stroke-linecap="round" />
-            <circle cx="24.2" cy="9.5" r="1.15" fill="#F7C873" opacity="0.85" />
+            <circle cx="16" cy="16" r="10.5" stroke="url(#solaceGold)" stroke-opacity="0.32" stroke-width="1.2" />
+            <path d="M19.8 10.6A6.8 6.8 0 1 0 21.4 19.6A5.4 5.4 0 1 1 19.8 10.6Z" fill="url(#solaceGold)" />
+            <circle class="brand-star" cx="21.5" cy="10.5" r="1.3" fill="#FFF4D6" />
           </svg>
         </div>
-        <span class="brand-wordmark">
-          <span class="brand-main">Кав'ярня</span>
-          <em class="brand-accent">Тиші</em>
-        </span>
+        <div class="brand-text">
+          <span class="brand-wordmark">
+            <span class="brand-main">Sol</span><em class="brand-accent">ace</em>
+          </span>
+          <span class="brand-tag">FOCUS</span>
+        </div>
       </div>
 
       <button id="tv-mode-btn" class="btn-tv glass-subtle" type="button" title="ТВ-режим та повний екран (клавіша H)">
@@ -72,10 +70,9 @@
             <button id="tab-challenge" class="mode-tab" type="button" role="tab">Свічка і Лід</button>
           </div>
 
-          <button id="auto-tv-btn" class="icon-btn is-accent" type="button" title="Авто ТВ-режим через 4 сек бездіяльності">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" />
-            </svg>
+          <button id="auto-tv-btn" class="auto-tv-pill is-accent" type="button" title="Автоматично ховати інтерфейс у ТВ-режим через 4 сек після старту">
+            <span class="auto-dot"></span>
+            <span>Авто ТВ</span>
           </button>
         </div>
 
@@ -136,6 +133,13 @@
             <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1.5" /><rect x="13.5" y="4" width="4.5" height="16" rx="1.5" /></svg>
             <span>Пауза</span>
           </button>
+          <button id="card-tv-btn" class="btn-tv-inline" type="button" title="Запустити та одразу відкрити ТВ-режим">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="15" rx="2" />
+              <polyline points="17 2 12 7 7 2" />
+            </svg>
+            <span>У ТВ</span>
+          </button>
           <button id="reset-btn" class="icon-btn-lg is-hidden" type="button" title="Скинути" aria-label="Скинути таймер">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
@@ -158,9 +162,7 @@
     </div>
 
     <footer id="bottom-dock" class="dock">
-      
       <div class="scene-strip-wrap">
-        
         <div id="custom-link-popover" class="popover popover-left glass is-hidden" role="dialog" aria-label="Додати своє YouTube-відео">
           <div class="popover-head">
             <span class="popover-title">Своє відео з YouTube</span>
@@ -247,12 +249,12 @@
 
         <div class="vinyl-bar glass-subtle">
           <svg id="vinyl-disc" class="vinyl-disc" viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="24" r="22" fill="#181210" stroke="#3D2B24" stroke-width="1.5" />
-            <circle cx="24" cy="24" r="16" fill="none" stroke="#2D211C" stroke-width="1" />
-            <circle cx="24" cy="24" r="11" fill="none" stroke="#3A2922" stroke-width="1" />
-            <circle cx="24" cy="24" r="7.5" fill="#E89B54" />
-            <circle cx="24" cy="24" r="5" fill="#F6EDE2" />
-            <circle cx="24" cy="24" r="2" fill="#1A1412" />
+            <circle cx="24" cy="24" r="22" fill="#101218" stroke="#2c303d" stroke-width="1.5" />
+            <circle cx="24" cy="24" r="16" fill="none" stroke="#1f232e" stroke-width="1" />
+            <circle cx="24" cy="24" r="11" fill="none" stroke="#262b38" stroke-width="1" />
+            <circle cx="24" cy="24" r="7.5" fill="#E6C687" />
+            <circle cx="24" cy="24" r="5" fill="#F4F2EE" />
+            <circle cx="24" cy="24" r="2" fill="#0E1015" />
           </svg>
 
           <div class="track-info">
@@ -287,10 +289,10 @@
     </footer>
   </div>
 
-  <script src="js/data.js?v=3"></script>
-  <script src="js/audio.js?v=3"></script>
-  <script src="js/video.js?v=3"></script>
-  <script src="js/timer.js?v=3"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/audio.js?v=5"></script>
+  <script src="js/video.js?v=5"></script>
+  <script src="js/timer.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>

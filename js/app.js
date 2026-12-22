@@ -88,6 +88,7 @@ const el = {
   startBtn: document.getElementById('start-btn'),
   startBtnLabel: document.getElementById('start-btn-label'),
   pauseBtn: document.getElementById('pause-btn'),
+  cardTvBtn: document.getElementById('card-tv-btn'),
   resetBtn: document.getElementById('reset-btn'),
 
   miniTimer: document.getElementById('mini-timer'),
@@ -479,6 +480,12 @@ el.pauseBtn.addEventListener('click', () => {
   updateVisibility();
 });
 el.resetBtn.addEventListener('click', () => timer.reset());
+el.cardTvBtn.addEventListener('click', () => {
+  if (!timer.isRunning) {
+    timer.start();
+  }
+  enterTvMode();
+});
 el.miniToggleBtn.addEventListener('click', () => (timer.isRunning ? timer.pause() : timer.start()));
 
 document.querySelectorAll('.preset-btn').forEach((btn) => {
