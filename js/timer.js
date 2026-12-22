@@ -1,8 +1,3 @@
-/* ==========================================================================
-   timer.js — Точный таймер на базе Date.now(), Screen Wake Lock (не даёт
-   экрану телефона погаснуть) и мягкий анти-отвлекатор (Page Visibility API).
-   ========================================================================== */
-
 class FocusTimer {
   constructor({ onTick, onComplete, onDistracted }) {
     this.durationSeconds = 25 * 60;
@@ -19,7 +14,6 @@ class FocusTimer {
     this.onComplete = onComplete;
     this.onDistracted = onDistracted;
 
-    // Отслеживаем уход на другую вкладку во время активного таймера
     document.addEventListener('visibilitychange', () => this.handleVisibility());
   }
 
@@ -106,7 +100,6 @@ class FocusTimer {
     });
   }
 
-  // Мягкий анти-отвлекатор: напоминает, если ушёл с вкладки > 15 сек
   handleVisibility() {
     if (!this.isRunning) {
       this.tabLeftAt = null;
@@ -123,7 +116,6 @@ class FocusTimer {
     }
   }
 
-  // Wake Lock API: не даёт экрану телефона гаснуть во время учёбы
   requestWakeLock() {
     if (!navigator.wakeLock) return;
     navigator.wakeLock

@@ -1,9 +1,3 @@
-/* ==========================================================================
-   video.js — Управление фоновым видео:
-   1) Локальные MP4-таймлапсы (Свеча и Лёд) с точной привязкой к таймеру.
-   2) YouTube IFrame Player API (без API-ключей) для сцен «Атмосферы».
-   ========================================================================== */
-
 class VideoBackdrop {
   constructor() {
     this.artEl = document.getElementById('backdrop-art');
@@ -33,14 +27,12 @@ class VideoBackdrop {
     });
   }
 
-  // Переключение сцены (Атмосфера или Свеча/Лёд)
   setScene(scene, useYoutube) {
     this.activeScene = scene;
     this.useYoutube = useYoutube;
     this.artEl.src = scene.artwork;
     this.tapBtn.classList.add('is-hidden');
 
-    // Случай 1: локальный таймлапс (Свеча / Лёд)
     if (scene.localVideo) {
       this.stopYouTube();
       this.ytWrap.classList.add('is-hidden');
@@ -55,7 +47,6 @@ class VideoBackdrop {
       return;
     }
 
-    // Случай 2: YouTube-фон (или просто Арт, если видео выключено)
     this.videoEl.pause();
     this.videoEl.classList.add('is-hidden');
 
@@ -69,7 +60,6 @@ class VideoBackdrop {
     this.loadYouTubeVideo(scene.youtubeId, scene.startSeconds || 0);
   }
 
-  // Синхронизирует кадр локального таймлапса (Свеча / Лёд) с таймером
   syncTimelapse(progressRatio, durationSeconds, isRunning) {
     if (!this.activeScene || !this.activeScene.localVideo) return;
     const vid = this.videoEl;
@@ -79,7 +69,6 @@ class VideoBackdrop {
     const targetTime = clamped * Math.max(0, vid.duration - 0.05);
     const idealRate = durationSeconds > 0 ? vid.duration / durationSeconds : 1;
 
-    // Для коротких таймеров (например, демо 30 сек) воспроизводим плавно с подбором скорости
     if (isRunning && idealRate >= 0.25 && idealRate <= 4) {
       if (Math.abs(vid.playbackRate - idealRate) > 0.02) {
         vid.playbackRate = idealRate;
@@ -89,7 +78,7 @@ class VideoBackdrop {
       }
       if (vid.paused) vid.play().catch(() => {});
     } else {
-      // Для длинных таймеров (10–180 мин) мягко сдвигаем кадр по проценту
+
       if (!vid.paused) vid.pause();
       if (Math.abs(vid.currentTime - targetTime) > 0.04 && !vid.seeking) {
         vid.currentTime = targetTime;
@@ -97,7 +86,6 @@ class VideoBackdrop {
     }
   }
 
-  // Плавная регулировка звука YouTube без перезагрузки видео
   setYouTubeSound(muted, volume) {
     this.videoMuted = muted;
     this.videoVolume = volume;
@@ -113,15 +101,13 @@ class VideoBackdrop {
     }
   }
 
-  // Адаптивное затемнение фона (светлее в ТВ-виде и на Свече/Льде)
   setScrimMode(isTvActive, isChallenge) {
     this.scrimEl.classList.toggle('is-light', isTvActive);
     this.scrimEl.classList.toggle('is-challenge', !isTvActive && isChallenge);
   }
 
-  // --- Внутренняя работа с YouTube IFrame Player API ---
   loadYouTubeVideo(videoId, startSeconds) {
-    // Если это же видео уже играет — не перезагружаем его
+
     if (this.ytReady && this.ytPlayer && this.currentYtId === videoId) {
       this.ytPlayer.playVideo();
       return;
@@ -199,7 +185,7 @@ class VideoBackdrop {
           }
         },
         onError: () => {
-          // Если видео недоступно — мягко скрываем фрейм, оставляя красивый арт
+
           this.ytWrap.style.opacity = '0';
           this.tapBtn.classList.add('is-hidden');
         },
@@ -212,7 +198,7 @@ class VideoBackdrop {
       try {
         this.ytPlayer.pauseVideo();
       } catch {
-        // Игнорируем, если плеер ещё не готов
+
       }
     }
   }

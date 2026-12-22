@@ -1,8 +1,3 @@
-/* ==========================================================================
-   audio.js — Плеер локальных MP3-треков и генератор атмосферных шумов
-   (дождь, треск камина, шум виниловой пластинки) на базе Web Audio API.
-   ========================================================================== */
-
 class AudioEngine {
   constructor() {
     this.audioEl = new Audio();
@@ -17,7 +12,6 @@ class AudioEngine {
     this.currentSrc = '';
   }
 
-  // Создаём Web Audio граф при первом клике пользователя (требование браузеров)
   initContext() {
     if (this.ctx) {
       if (this.ctx.state === 'suspended') this.ctx.resume();
@@ -34,11 +28,10 @@ class AudioEngine {
     this.masterGain.gain.value = 0.0001;
     this.masterGain.connect(ctx.destination);
 
-    // 1. Шум дождя (розовый шум через полосовой фильтр)
     this.rainGain = this.createAmbientLayer(ctx, 'pink', 'bandpass', 1150, 0.55);
-    // 2. Треск камина (коричневый шум + редкие искры через низкочастотный фильтр)
+
     this.fireGain = this.createAmbientLayer(ctx, 'brown', 'lowpass', 480, 1);
-    // 3. Шум винила (тихое потрескивание через высокочастотный фильтр)
+
     this.vinylGain = this.createAmbientLayer(ctx, 'vinyl', 'highpass', 1800, 1);
   }
 
@@ -95,7 +88,6 @@ class AudioEngine {
     return buffer;
   }
 
-  // Синхронизирует состояние плеера и громкости микшера
   sync(mix) {
     const track = LOFI_TRACKS[mix.trackIndex % LOFI_TRACKS.length];
 
@@ -107,7 +99,6 @@ class AudioEngine {
       return;
     }
 
-    // Запускаем локальный MP3
     this.audioEl.volume = Math.max(0, Math.min(1, mix.music));
     if (this.currentSrc !== track.src) {
       this.currentSrc = track.src;
@@ -118,7 +109,6 @@ class AudioEngine {
       this.audioEl.play().catch(() => {});
     }
 
-    // Обновляем громкость атмосферных шумов
     this.initContext();
     if (!this.ctx) return;
     const now = this.ctx.currentTime;
@@ -128,7 +118,6 @@ class AudioEngine {
     this.vinylGain.gain.setTargetAtTime(mix.vinyl * 0.34, now, 0.12);
   }
 
-  // Мягкий аккорд-колокольчик при завершении таймера
   playCompleteChime() {
     this.initContext();
     if (!this.ctx) return;

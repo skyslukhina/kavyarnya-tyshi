@@ -1,11 +1,5 @@
-/* ==========================================================================
-   data.js — База всіх сцен, локальних треків та допоміжні функції.
-   Щоб додати нову постійну сцену в GitHub — просто допишіть об'єкт
-   у масив BUILTIN_SCENES нижче.
-   ========================================================================== */
-
 const BUILTIN_SCENES = [
-  // --- Режим «Атмосфера» (YouTube-фони + арт-підкладка) ---
+
   {
     id: 'fireplace',
     mode: 'atmosphere',
@@ -48,7 +42,7 @@ const BUILTIN_SCENES = [
     name: 'Потяг',
     artwork: 'assets/images/train.jpg',
     youtubeId: 'j5BFnX3n7kw',
-    startSeconds: 135, // Одразу починаємо з туманних Карпат і віадуків
+    startSeconds: 135,
     mix: { music: 0.48, rain: 0.12, fire: 0.0, vinyl: 0.2 },
   },
   {
@@ -88,7 +82,6 @@ const BUILTIN_SCENES = [
     mix: { music: 0.52, rain: 0.0, fire: 0.0, vinyl: 0.15 },
   },
 
-  // --- Режим «Свічка і Лід» (локальні MP4-таймлапси, прив'язані до таймера) ---
   {
     id: 'candle',
     mode: 'challenge',
@@ -109,7 +102,6 @@ const BUILTIN_SCENES = [
   },
 ];
 
-// Локальні MP3-треки (працюють навіть без інтернету)
 const LOFI_TRACKS = [
   { id: 'lofi_1am', title: '1 A.M Study', artist: 'Lofi Girl', src: 'assets/audio/lofi_1am.mp3' },
   { id: 'minecraft_rain', title: 'Minecraft & Rain', artist: 'C418 Ambience', src: 'assets/audio/minecraft_rain.mp3' },
@@ -117,10 +109,6 @@ const LOFI_TRACKS = [
   { id: 'ghibli_cafe', title: 'Ghibli Coffee Shop', artist: 'Lo-Fi Mix', src: 'assets/audio/ghibli_cafe.mp3' },
 ];
 
-/**
- * Дістає 11-символьний ID відео з будь-якого посилання YouTube
- * (watch?v=, youtu.be/, embed/, shorts/, live/ або просто ID).
- */
 function extractYouTubeId(input) {
   const text = (input || '').trim();
   const idPattern = /^[a-zA-Z0-9_-]{11}$/;
@@ -151,9 +139,6 @@ function extractYouTubeId(input) {
   return null;
 }
 
-/**
- * Форматує секунди у зручний вигляд MM:SS або H:MM:SS.
- */
 function formatTime(totalSeconds) {
   const safe = Math.max(0, Math.ceil(totalSeconds));
   const hours = Math.floor(safe / 3600);

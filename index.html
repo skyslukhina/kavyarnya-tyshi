@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- ================= ФОН: АРТ / ЛОКАЛЬНИЙ ТАЙМЛАПС / YOUTUBE ================= -->
+  
   <div class="backdrop" aria-hidden="true">
     <img id="backdrop-art" class="backdrop-art" src="assets/images/fireplace.jpg" alt="" />
     <video id="backdrop-video" class="backdrop-video is-hidden" muted playsinline preload="auto"></video>
@@ -20,18 +20,15 @@
     <div id="backdrop-scrim" class="backdrop-scrim"></div>
   </div>
 
-  <!-- Кнопка ручного запуску відео, якщо мобільний браузер заблокував автоплей -->
   <button id="tap-to-play-btn" class="tap-to-play glass-subtle is-hidden" type="button">
     <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3" /></svg>
     <span>Запустити відео</span>
   </button>
 
-  <!-- Спливаючі сповіщення -->
   <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
 
-  <!-- ================= ОСНОВНИЙ ІНТЕРФЕЙС ================= -->
   <div id="app" class="app">
-    <!-- Шапка: логотип та єдина кнопка ТВ-режиму -->
+    
     <header id="top-header" class="header">
       <div class="brand">
         <svg class="brand-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -54,7 +51,6 @@
       </button>
     </header>
 
-    <!-- Центр: картка таймера -->
     <main class="stage">
       <section id="timer-card" class="timer-card glass" aria-label="Таймер фокусування">
         <div class="card-top">
@@ -70,7 +66,6 @@
           </button>
         </div>
 
-        <!-- Індикатор для режиму «Свічка і Лід» -->
         <div id="challenge-badge" class="challenge-badge is-hidden">
           <span id="challenge-icon" class="challenge-icon"></span>
           <span id="challenge-name">Свічка</span>
@@ -78,7 +73,6 @@
           <span id="challenge-pct" class="pct">100%</span>
         </div>
 
-        <!-- Цифри таймера + зручні кнопки - і + -->
         <div class="timer-row">
           <button id="step-minus-btn" class="step-btn" type="button" aria-label="Зменшити час">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12" /></svg>
@@ -98,20 +92,16 @@
           </button>
         </div>
 
-        <!-- Слайдер вибору часу (ховається, коли таймер запущено) -->
         <div id="duration-slider-wrap" class="slider-wrap">
           <input id="duration-slider" class="range-slider" type="range" min="1" max="120" step="1" value="25" aria-label="Тривалість у хвилинах" />
         </div>
 
-        <!-- Смуга прогресу (показується, коли таймер іде) -->
         <div id="progress-bar-wrap" class="progress-wrap is-hidden">
           <div id="progress-bar-fill" class="progress-fill"></div>
         </div>
 
-        <!-- Відображення поточного завдання під час сесії -->
         <p id="active-note" class="active-note is-hidden"></p>
 
-        <!-- Швидкі пресети та поле завдання (ховаються під час таймера) -->
         <div id="idle-controls" class="idle-controls">
           <div id="presets-grid" class="presets-grid">
             <button class="preset-btn" data-seconds="600" type="button">10хв</button>
@@ -124,7 +114,6 @@
           <input id="note-input" class="note-input" type="text" maxlength="80" placeholder="Завдання (необов'язково)..." />
         </div>
 
-        <!-- Кнопки керування таймером -->
         <div class="timer-actions">
           <button id="start-btn" class="btn-primary" type="button">
             <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3" /></svg>
@@ -144,7 +133,6 @@
       </section>
     </main>
 
-    <!-- Компактний міні-таймер зверху у ТВ-режимі -->
     <div id="mini-timer" class="mini-timer glass-subtle is-hidden">
       <span id="mini-timer-display" class="mini-time">25:00</span>
       <button id="mini-toggle-btn" class="mini-play" type="button" aria-label="Старт або пауза"></button>
@@ -156,11 +144,10 @@
       </button>
     </div>
 
-    <!-- Нижня панель: сцени ліворуч + музичний плеєр праворуч -->
     <footer id="bottom-dock" class="dock">
-      <!-- Стрічка сцен + додавання свого YouTube-посилання -->
+      
       <div class="scene-strip-wrap">
-        <!-- Поповер додавання свого посилання YouTube -->
+        
         <div id="custom-link-popover" class="popover popover-left glass is-hidden" role="dialog" aria-label="Додати своє YouTube-відео">
           <div class="popover-head">
             <span class="popover-title">Своє відео з YouTube</span>
@@ -208,7 +195,6 @@
         </div>
       </div>
 
-      <!-- Вініловий плеєр локальної музики + мікшер -->
       <div class="player-wrap">
         <div id="mixer-popover" class="popover popover-right glass is-hidden" role="dialog" aria-label="Звук і треки">
           <div class="popover-head">
@@ -288,7 +274,6 @@
     </footer>
   </div>
 
-  <!-- Підключаємо чисті модулі JavaScript по черзі -->
   <script src="js/data.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/video.js"></script>

@@ -1,12 +1,3 @@
-/* ==========================================================================
-   app.js — Главный контроллер интерфейса:
-   - Выбор сцен, сохранение своих YouTube-ссылок и ⭐ Избранного в localStorage
-   - Управление таймером, слайдером, кнопками −/+ и вводом цифр
-   - ТВ-вид (Fullscreen) + Авто ТВ-вид через 4 сек бездействия
-   - Виниловый плеер и микшер громкости
-   ========================================================================== */
-
-// Чисті SVG-іконки (як у Lucide, без кольорових емодзі)
 const ICONS = {
   play: '<svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3" /></svg>',
   pause: '<svg class="icon" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>',
@@ -24,7 +15,6 @@ const STORAGE_KEYS = {
   favorites: 'kofeynya_favorites_v1',
 };
 
-// Безопасное чтение/запись JSON в localStorage
 function loadJSON(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -38,11 +28,10 @@ function saveJSON(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // Игнорируем, если хранилище переполнено
+
   }
 }
 
-// ================= СОСТОЯНИЕ ПРИЛОЖЕНИЯ =================
 const savedPrefs = loadJSON(STORAGE_KEYS.prefs, {});
 
 const state = {
@@ -53,8 +42,8 @@ const state = {
   videoMuted: true,
   tvMode: false,
   isIdle: false,
-  customScenes: loadJSON(STORAGE_KEYS.customScenes, []), // Сохранённые ссылки YouTube
-  favorites: loadJSON(STORAGE_KEYS.favorites, []),       // ID избранных сцен (⭐)
+  customScenes: loadJSON(STORAGE_KEYS.customScenes, []),
+  favorites: loadJSON(STORAGE_KEYS.favorites, []),
   mix: {
     isPlaying: false,
     trackIndex: 0,
@@ -68,7 +57,6 @@ const state = {
 
 let idleTimeout = null;
 
-// ================= ЭЛЕМЕНТЫ DOM =================
 const el = {
   header: document.getElementById('top-header'),
   dock: document.getElementById('bottom-dock'),
@@ -136,7 +124,6 @@ const el = {
   toastStack: document.getElementById('toast-stack'),
 };
 
-// ================= ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ =================
 function getAllScenes() {
   return [...BUILTIN_SCENES, ...state.customScenes];
 }
@@ -165,7 +152,6 @@ function showToast(title, message) {
   window.setTimeout(() => box.remove(), 3800);
 }
 
-// ================= ТАЙМЕР =================
 const timer = new FocusTimer({
   onTick: ({ remaining, duration, progress, isRunning, isPaused }) => {
     const formatted = formatTime(remaining);
@@ -197,7 +183,6 @@ const timer = new FocusTimer({
     el.activeNote.textContent = noteText;
     el.activeNote.classList.toggle('is-hidden', !(isActive && noteText));
 
-    // Обновляем слайдер и подсветку пресетов
     if (!isActive) {
       el.durationSlider.value = String(Math.max(1, Math.min(120, Math.round(duration / 60))));
       document.querySelectorAll('.preset-btn').forEach((btn) => {
@@ -205,7 +190,6 @@ const timer = new FocusTimer({
       });
     }
 
-    // Синхронизируем локальный таймлапс Свечи / Льда
     videoBackdrop.syncTimelapse(progress, duration, isRunning);
   },
 
@@ -230,7 +214,6 @@ const timer = new FocusTimer({
   },
 });
 
-// ================= ТВ-ВИД И АВТО ТВ-ВИД =================
 function updateVisibility() {
   const isTvActive = state.tvMode || (timer.isRunning && state.autoTv && state.isIdle);
   const chromeHidden = (state.tvMode || (timer.isRunning && state.autoTv)) && state.isIdle;
@@ -284,11 +267,9 @@ function exitTvMode() {
   }
 }
 
-// ================= РЕНДЕР СЦЕН (С ИЗБРАННЫМ ⭐ В НАЧАЛЕ) =================
 function renderScenes() {
   const modeScenes = getAllScenes().filter((s) => s.mode === state.mode);
 
-  // Сортируем: все избранные сцены (⭐) всегда показываются первыми!
   modeScenes.sort((a, b) => {
     const aFav = state.favorites.includes(a.id) ? 0 : 1;
     const bFav = state.favorites.includes(b.id) ? 0 : 1;
@@ -316,7 +297,6 @@ function renderScenes() {
     `;
     card.querySelector('.scene-card-name').textContent = scene.name;
 
-    // Выбор сцены по клику
     card.addEventListener('click', () => selectScene(scene.id));
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -325,13 +305,11 @@ function renderScenes() {
       }
     });
 
-    // Клик по звёздочке избранного ⭐
     card.querySelector('.fav-btn').addEventListener('click', (e) => {
       e.stopPropagation();
       toggleFavorite(scene.id);
     });
 
-    // Клик по крестику удаления (только у своих сохранённых ссылок)
     const delBtn = card.querySelector('.del-btn');
     if (delBtn) {
       delBtn.addEventListener('click', (e) => {
@@ -343,7 +321,6 @@ function renderScenes() {
     el.scenesList.appendChild(card);
   });
 
-  // Скрываем стрелки и YouTube-кнопки в режиме «Свеча и Лёд»
   const isChallenge = state.mode === 'challenge';
   el.videoControls.classList.toggle('is-hidden', isChallenge);
   el.scrollLeftBtn.classList.toggle('is-hidden', modeScenes.length <= 4);
@@ -380,7 +357,6 @@ function selectScene(sceneId) {
   const scene = getActiveScene();
   savePrefs();
 
-  // Обновляем бейдж для Свечи / Льда
   const isChallenge = scene.mode === 'challenge';
   el.challengeBadge.classList.toggle('is-hidden', !isChallenge);
   if (isChallenge) {
@@ -388,7 +364,6 @@ function selectScene(sceneId) {
     el.challengeName.textContent = scene.name;
   }
 
-  // Подставляем рекомендуемый микс шумов для сцены
   if (scene.mix) {
     state.mix.rain = scene.mix.rain;
     state.mix.fire = scene.mix.fire;
@@ -414,7 +389,6 @@ function switchMode(nextMode) {
   selectScene(firstScene);
 }
 
-// ================= МУЗЫКА И МИКШЕР =================
 function renderTracks() {
   el.tracksGrid.innerHTML = '';
   LOFI_TRACKS.forEach((track, idx) => {
@@ -461,12 +435,9 @@ function syncAudioUI() {
   audioEngine.sync(state.mix);
 }
 
-// ================= ОБРАБОТЧИКИ СОБЫТИЙ =================
-// 1. Вкладки Атмосфера / Свеча и Лёд
 el.tabAtmosphere.addEventListener('click', () => switchMode('atmosphere'));
 el.tabChallenge.addEventListener('click', () => switchMode('challenge'));
 
-// 2. ТВ-вид и Авто ТВ-вид
 el.tvBtn.addEventListener('click', () => (state.tvMode ? exitTvMode() : enterTvMode()));
 el.miniExitTvBtn.addEventListener('click', exitTvMode);
 el.autoTvBtn.addEventListener('click', () => {
@@ -498,7 +469,6 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// 3. Управление таймером (Старт / Пауза / Сброс / Пресеты / Слайдер / − и + / Клик по цифрам)
 el.startBtn.addEventListener('click', () => {
   timer.start();
   scheduleIdle();
@@ -559,7 +529,6 @@ el.timerEditForm.addEventListener('submit', (e) => {
 });
 el.timerEditInput.addEventListener('blur', commitTimerEdit);
 
-// 4. Лента сцен, видео-кнопки и сохранение своей ссылки YouTube
 el.scrollLeftBtn.addEventListener('click', () => el.scenesList.scrollBy({ left: -260, behavior: 'smooth' }));
 el.scrollRightBtn.addEventListener('click', () => el.scenesList.scrollBy({ left: 260, behavior: 'smooth' }));
 el.scenesList.addEventListener('wheel', (e) => {
@@ -624,7 +593,6 @@ el.linkForm.addEventListener('submit', (e) => {
   showToast('Збережено!', `«${customName}» додано до списку сцен.`);
 });
 
-// 5. Виниловый плеер и ползунки микшера
 el.musicPlayBtn.addEventListener('click', () => {
   state.mix.isPlaying = !state.mix.isPlaying;
   syncAudioUI();
@@ -660,7 +628,6 @@ el.mixerToggleBtn.addEventListener('click', () => {
   });
 });
 
-// ================= СТАРТ ПРИЛОЖЕНИЯ =================
 el.tabAtmosphere.classList.toggle('is-active', state.mode === 'atmosphere');
 el.tabChallenge.classList.toggle('is-active', state.mode === 'challenge');
 el.tabChallenge.classList.add('is-challenge');
