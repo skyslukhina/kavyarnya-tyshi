@@ -6,8 +6,8 @@
   <title>Кав'ярня Тиші — Таймер для навчання</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=3" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
 </head>
 <body>
   
@@ -33,15 +33,26 @@
     
     <header id="top-header" class="header">
       <div class="brand">
-        <svg class="brand-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <path d="M18 17C16.5 14.5 19.5 12 18 9" stroke="#F6EDE2" stroke-width="1.6" stroke-linecap="round" />
-          <path d="M24 16C22.5 13 25.5 10.5 24 7" stroke="#F7C873" stroke-width="1.7" stroke-linecap="round" />
-          <ellipse cx="23" cy="39" rx="15" ry="3.8" fill="#3B2922" />
-          <path d="M34 25.5H37.2C39.3 25.5 40.6 27 40.6 29C40.6 31.1 39.2 32.8 36.8 32.8H33.5" stroke="#F0DEC8" stroke-width="2.8" stroke-linecap="round" />
-          <path d="M12.5 22.5H34.5V30.5C34.5 34.8 30.8 37.8 23.5 37.8C16.2 37.8 12.5 34.8 12.5 30.5V22.5Z" fill="#EAD6C0" />
-          <ellipse cx="23.5" cy="22.5" rx="11" ry="3.2" fill="#8EB386" />
-        </svg>
-        <span class="brand-name">Кав'ярня Тиші</span>
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="brand-svg" viewBox="0 0 32 32" fill="none">
+            <defs>
+              <linearGradient id="brandGold" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FCE3B4" />
+                <stop offset="55%" stop-color="#F7C873" />
+                <stop offset="100%" stop-color="#E08B45" />
+              </linearGradient>
+            </defs>
+            <path class="steam-line" d="M13 11.2C13 9.4 15 9.1 15 7.2" stroke="url(#brandGold)" stroke-width="1.4" stroke-linecap="round" />
+            <path class="steam-line steam-line-2" d="M17.2 10.6C17.2 9.1 19 8.8 19 7.2" stroke="#F6EDE2" stroke-opacity="0.7" stroke-width="1.25" stroke-linecap="round" />
+            <path d="M8.5 14.5H21.5V19C21.5 22.3 18.8 24.8 15 24.8C11.2 24.8 8.5 22.3 8.5 19V14.5Z" stroke="url(#brandGold)" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M21.5 16.2H23.2C24.7 16.2 25.8 17.2 25.8 18.6C25.8 20 24.7 21 23.2 21H21.2" stroke="url(#brandGold)" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="24.2" cy="9.5" r="1.15" fill="#F7C873" opacity="0.85" />
+          </svg>
+        </div>
+        <span class="brand-wordmark">
+          <span class="brand-main">Кав'ярня</span>
+          <em class="brand-accent">Тиші</em>
+        </span>
       </div>
 
       <button id="tv-mode-btn" class="btn-tv glass-subtle" type="button" title="ТВ-режим та повний екран (клавіша H)">
