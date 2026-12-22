@@ -1,12 +1,12 @@
 const BUILTIN_SCENES = [
-
   {
     id: 'fireplace',
     mode: 'atmosphere',
     name: 'Камін',
     artwork: 'assets/images/fireplace.jpg',
+    localLoop: 'assets/videos/fireplace.mp4',
     youtubeId: '3sL0omwElxw',
-    startSeconds: 0,
+    startSeconds: 10,
     mix: { music: 0.45, rain: 0.1, fire: 0.55, vinyl: 0.25 },
   },
   {
@@ -14,8 +14,9 @@ const BUILTIN_SCENES = [
     mode: 'atmosphere',
     name: 'Бібліотека',
     artwork: 'assets/images/library.jpg',
+    localLoop: 'assets/videos/library.mp4',
     youtubeId: 'CHFif_y2TyM',
-    startSeconds: 0,
+    startSeconds: 10,
     mix: { music: 0.5, rain: 0.15, fire: 0.2, vinyl: 0.3 },
   },
   {
@@ -23,8 +24,9 @@ const BUILTIN_SCENES = [
     mode: 'atmosphere',
     name: 'Дощ',
     artwork: 'assets/images/rain.jpg',
+    localLoop: 'assets/videos/rain.mp4',
     youtubeId: 'sTGeUZzXSjM',
-    startSeconds: 0,
+    startSeconds: 10,
     mix: { music: 0.45, rain: 0.6, fire: 0.08, vinyl: 0.25 },
   },
   {
@@ -32,8 +34,9 @@ const BUILTIN_SCENES = [
     mode: 'atmosphere',
     name: 'Токіо',
     artwork: 'assets/images/tokyo.jpg',
+    localLoop: 'assets/videos/tokyo.mp4',
     youtubeId: 'zzu5bPR2aWE',
-    startSeconds: 0,
+    startSeconds: 10,
     mix: { music: 0.55, rain: 0.08, fire: 0.0, vinyl: 0.3 },
   },
   {
@@ -41,6 +44,7 @@ const BUILTIN_SCENES = [
     mode: 'atmosphere',
     name: 'Потяг',
     artwork: 'assets/images/train.jpg',
+    localLoop: 'assets/videos/train.mp4',
     youtubeId: 'j5BFnX3n7kw',
     startSeconds: 135,
     mix: { music: 0.48, rain: 0.12, fire: 0.0, vinyl: 0.2 },
@@ -50,8 +54,9 @@ const BUILTIN_SCENES = [
     mode: 'atmosphere',
     name: "Кав'ярня",
     artwork: 'assets/images/cafe.jpg',
+    localLoop: 'assets/videos/cafe.mp4',
     youtubeId: 'MYPVQccHhAQ',
-    startSeconds: 0,
+    startSeconds: 10,
     mix: { music: 0.45, rain: 0.1, fire: 0.1, vinyl: 0.3 },
   },
   {
@@ -59,8 +64,9 @@ const BUILTIN_SCENES = [
     mode: 'atmosphere',
     name: 'Океан',
     artwork: 'assets/images/ocean.jpg',
+    localLoop: 'assets/videos/ocean.mp4',
     youtubeId: 'hw32XIVdHCU',
-    startSeconds: 0,
+    startSeconds: 10,
     mix: { music: 0.45, rain: 0.0, fire: 0.0, vinyl: 0.15 },
   },
   {
@@ -68,8 +74,9 @@ const BUILTIN_SCENES = [
     mode: 'atmosphere',
     name: 'Сніг',
     artwork: 'assets/images/snow.jpg',
+    localLoop: 'assets/videos/snow.mp4',
     youtubeId: 'FslCeCp1GqM',
-    startSeconds: 0,
+    startSeconds: 10,
     mix: { music: 0.45, rain: 0.0, fire: 0.45, vinyl: 0.2 },
   },
   {
@@ -77,11 +84,11 @@ const BUILTIN_SCENES = [
     mode: 'atmosphere',
     name: 'Космос',
     artwork: 'assets/images/space.jpg',
+    localLoop: 'assets/videos/space.mp4',
     youtubeId: 'B5unCXpegAw',
-    startSeconds: 0,
+    startSeconds: 10,
     mix: { music: 0.52, rain: 0.0, fire: 0.0, vinyl: 0.15 },
   },
-
   {
     id: 'candle',
     mode: 'challenge',

@@ -14,29 +14,38 @@ class VideoBackdrop {
 
     this.videoMuted = true;
     this.videoVolume = 0.65;
-    this.useYoutube = true;
+    this.useVideo = true;
     this.activeScene = null;
 
     this.tapBtn.addEventListener('click', () => {
-      if (this.ytPlayer) this.ytPlayer.playVideo();
+      if (this.activeScene && this.activeScene.localLoop) {
+        this.videoEl.play().catch(() => {});
+      } else if (this.ytPlayer) {
+        this.ytPlayer.playVideo();
+      }
       this.tapBtn.classList.add('is-hidden');
     });
 
     this.videoEl.addEventListener('loadeddata', () => {
-      this.videoEl.classList.remove('is-hidden');
+      if (this.activeScene && (this.activeScene.localVideo || (this.useVideo && this.activeScene.localLoop))) {
+        this.videoEl.classList.remove('is-hidden');
+      }
     });
   }
 
-  setScene(scene, useYoutube) {
+  setScene(scene, useVideo) {
     this.activeScene = scene;
-    this.useYoutube = useYoutube;
+    this.useVideo = useVideo;
     this.artEl.src = scene.artwork;
     this.tapBtn.classList.add('is-hidden');
 
     if (scene.localVideo) {
       this.stopYouTube();
+      this.ytWrap.style.opacity = '0';
       this.ytWrap.classList.add('is-hidden');
 
+      this.videoEl.loop = false;
+      this.videoEl.muted = true;
       if (this.videoEl.getAttribute('src') !== scene.localVideo) {
         this.videoEl.classList.add('is-hidden');
         this.videoEl.src = scene.localVideo;
@@ -47,17 +56,55 @@ class VideoBackdrop {
       return;
     }
 
+    if (!useVideo) {
+      this.stopYouTube();
+      this.ytWrap.style.opacity = '0';
+      this.ytWrap.classList.add('is-hidden');
+      this.videoEl.pause();
+      this.videoEl.classList.add('is-hidden');
+      return;
+    }
+
+    if (scene.localLoop) {
+      this.stopYouTube();
+      this.ytWrap.style.opacity = '0';
+      this.ytWrap.classList.add('is-hidden');
+
+      this.videoEl.loop = true;
+      this.videoEl.playbackRate = 1;
+      const vol = Math.max(0, Math.min(1, this.videoVolume));
+      this.videoEl.muted = this.videoMuted || vol === 0;
+      this.videoEl.volume = vol;
+
+      if (this.videoEl.getAttribute('src') !== scene.localLoop) {
+        this.videoEl.classList.add('is-hidden');
+        this.videoEl.src = scene.localLoop;
+        this.videoEl.load();
+      } else {
+        this.videoEl.classList.remove('is-hidden');
+      }
+
+      this.videoEl.play().catch(() => {
+        this.videoEl.muted = true;
+        this.videoEl.play().catch(() => {
+          this.tapBtn.classList.remove('is-hidden');
+        });
+      });
+      return;
+    }
+
     this.videoEl.pause();
     this.videoEl.classList.add('is-hidden');
 
-    if (!useYoutube || !scene.youtubeId) {
+    if (!scene.youtubeId) {
       this.stopYouTube();
+      this.ytWrap.style.opacity = '0';
       this.ytWrap.classList.add('is-hidden');
       return;
     }
 
     this.ytWrap.classList.remove('is-hidden');
-    this.loadYouTubeVideo(scene.youtubeId, scene.startSeconds || 0);
+    this.loadYouTubeVideo(scene.youtubeId, scene.startSeconds ?? 10);
   }
 
   syncTimelapse(progressRatio, durationSeconds, isRunning) {
@@ -78,7 +125,6 @@ class VideoBackdrop {
       }
       if (vid.paused) vid.play().catch(() => {});
     } else {
-
       if (!vid.paused) vid.pause();
       if (Math.abs(vid.currentTime - targetTime) > 0.04 && !vid.seeking) {
         vid.currentTime = targetTime;
@@ -89,14 +135,24 @@ class VideoBackdrop {
   setYouTubeSound(muted, volume) {
     this.videoMuted = muted;
     this.videoVolume = volume;
-    if (!this.ytReady || !this.ytPlayer) return;
 
-    const vol = Math.max(0, Math.min(100, Math.round(volume * 100)));
-    if (muted || vol === 0) {
+    if (this.activeScene && this.activeScene.localLoop) {
+      const vol = Math.max(0, Math.min(1, volume));
+      this.videoEl.muted = muted || vol === 0;
+      this.videoEl.volume = vol;
+      if (!this.videoEl.muted && this.videoEl.paused && this.useVideo) {
+        this.videoEl.play().catch(() => {});
+      }
+      return;
+    }
+
+    if (!this.ytReady || !this.ytPlayer) return;
+    const volPct = Math.max(0, Math.min(100, Math.round(volume * 100)));
+    if (muted || volPct === 0) {
       this.ytPlayer.mute();
     } else {
       this.ytPlayer.unMute();
-      this.ytPlayer.setVolume(vol);
+      this.ytPlayer.setVolume(volPct);
       this.ytPlayer.playVideo();
     }
   }
@@ -107,12 +163,12 @@ class VideoBackdrop {
   }
 
   loadYouTubeVideo(videoId, startSeconds) {
-
     if (this.ytReady && this.ytPlayer && this.currentYtId === videoId) {
       this.ytPlayer.playVideo();
       return;
     }
 
+    this.ytWrap.style.opacity = '0';
     this.pendingScene = { videoId, startSeconds };
 
     if (window.YT && window.YT.Player) {
@@ -131,15 +187,20 @@ class VideoBackdrop {
   }
 
   mountOrSwitchYouTube() {
-    if (!this.pendingScene || !this.useYoutube || (this.activeScene && this.activeScene.localVideo)) {
+    if (
+      !this.pendingScene ||
+      !this.useVideo ||
+      (this.activeScene && (this.activeScene.localVideo || this.activeScene.localLoop))
+    ) {
       return;
     }
     const { videoId, startSeconds } = this.pendingScene;
 
     if (this.ytReady && this.ytPlayer) {
       this.currentYtId = videoId;
+      this.ytWrap.style.opacity = '0';
+      if (this.videoMuted) this.ytPlayer.mute();
       this.ytPlayer.loadVideoById({ videoId, startSeconds });
-      this.setYouTubeSound(this.videoMuted, this.videoVolume);
       return;
     }
 
@@ -148,7 +209,7 @@ class VideoBackdrop {
     this.currentYtId = videoId;
     const playerVars = {
       autoplay: 1,
-      mute: this.videoMuted ? 1 : 0,
+      mute: 1,
       controls: 0,
       playsinline: 1,
       rel: 0,
@@ -181,11 +242,11 @@ class VideoBackdrop {
             this.ytPlayer.seekTo(startSeconds, true);
             this.ytPlayer.playVideo();
           } else if (state === window.YT.PlayerState.PAUSED || state === window.YT.PlayerState.CUED) {
+            this.ytWrap.style.opacity = '0';
             this.tapBtn.classList.remove('is-hidden');
           }
         },
         onError: () => {
-
           this.ytWrap.style.opacity = '0';
           this.tapBtn.classList.add('is-hidden');
         },
@@ -198,7 +259,6 @@ class VideoBackdrop {
       try {
         this.ytPlayer.pauseVideo();
       } catch {
-
       }
     }
   }

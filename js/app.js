@@ -576,7 +576,7 @@ el.linkForm.addEventListener('submit', (e) => {
     name: customName,
     artwork: `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`,
     youtubeId: ytId,
-    startSeconds: 0,
+    startSeconds: 10,
     isCustom: true,
     mix: { music: 0.45, rain: 0.0, fire: 0.0, vinyl: 0.15 },
   };
